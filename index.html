@@ -1,0 +1,1823 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; media-src blob:; worker-src blob:; connect-src 'none';">
+<title>听句 2.1 · 声乐标记与练唱稿</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#262536;--sub:#686979;--line:#e2e2eb;--plum:#6349bc;--soft:#f0ecff;--mint:#147765;--wash:#f6f6fa}
+body{margin:0;font:14px/1.6 "Microsoft YaHei UI","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:var(--ink);background:var(--wash)}
+button,input,select,textarea{font:inherit;color:inherit} button,select{border:1px solid var(--line);background:white;border-radius:8px;min-height:35px;padding:6px 12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:center;white-space:nowrap}
+button{transition:background .12s,border-color .12s}button:hover:enabled,select:hover{background:#f6f3ff;border-color:#b7ace2} button:disabled{opacity:.48;cursor:default}button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #b4a4f6;outline-offset:2px}
+.primary,.primary:hover:enabled{background:var(--plum);border-color:var(--plum);color:white;font-weight:600}.primary:hover:enabled{background:#50379f}
+.flat{border-color:transparent;background:transparent}.tint,[aria-pressed=true]{color:#5137a3;border-color:#ded5ff;background:var(--soft)}.sm{font-size:12px;padding:4px 9px;min-height:30px}
+.ink{background:#2c283e;color:white;border-color:#2c283e}.ink:hover:enabled{background:#50446e;border-color:#50446e}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.spread{justify-content:space-between}.spacer{flex:1}.sub,small{color:var(--sub);font-size:12px}
+h1,h2,h3,p{margin:0}h1{font-size:21px;letter-spacing:1px}h2{font-size:16px}h3{font-size:14px}svg{width:17px;height:17px;vertical-align:middle;flex-shrink:0}
+[hidden]{display:none!important}.wrap{max-width:1440px;padding:0 3.4%;margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}header .wrap{min-height:71px;padding-top:12px;padding-bottom:12px}.logo{height:37px;width:37px;background:var(--plum);color:white;border-radius:12px;display:grid;place-items:center}.logo svg{width:27px;height:27px}
+.byline{font-size:13px;letter-spacing:1px;color:var(--sub);border-left:1px solid var(--line);padding-left:13px;margin-left:4px}
+main{padding-top:20px!important;padding-bottom:30px!important}.panel{border:1px solid var(--line);background:white;border-radius:16px;box-shadow:0 2px 4px #15123903}
+#deck{padding:17px 21px 14px;margin-bottom:16px}.trackname{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(38vw,630px)}
+#drop{background:#f8f7fe;border-radius:12px;border:1.5px dashed #c6bbe9;min-height:130px;justify-content:center;gap:22px;padding:22px;cursor:pointer}
+#drop.over{background:var(--soft);border-color:var(--plum)}.bigicon{width:48px;height:48px;display:grid;place-items:center;background:#eae5fe;color:var(--plum);border-radius:16px}.bigicon svg{width:27px;height:27px}
+#drop h2{font-size:17px;margin-bottom:3px}#transport{margin-top:11px}#wave{width:100%;height:114px;display:block;border-radius:8px;cursor:crosshair;touch-action:none;margin-top:11px}#overview{display:block;width:100%;height:29px;margin-top:5px;cursor:pointer;touch-action:none}
+#play{width:39px;height:39px;border-radius:50%;padding:0;font-size:17px}#clock,#clip,#stamp,.mono{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}#clock{font-size:15px}#clip{color:var(--plum)}.sep{height:23px;width:1px;background:var(--line);margin:0 2px}
+#rate{font-size:13px}.status{color:var(--mint);font-size:12px}progress{accent-color:var(--plum);height:6px;width:100px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 328px;gap:16px;align-items:start}.pad{padding:19px 21px}
+input[type=text],textarea{border:1px solid #dcdee9;border-radius:9px;padding:9px 12px;min-width:0;background:#fdfdff}
+#name{max-width:100%;flex:1;font-size:17px;font-weight:600;padding:7px 10px}textarea{resize:vertical;width:100%;line-height:2;display:block;font-size:16px}
+#paste{height:clamp(200px,34vh,410px);margin:15px 0}textarea::placeholder,input::placeholder{color:#858395;font-weight:400}
+#initial>p{margin:4px 0 15px}.border{border-bottom:1px solid var(--line)}.rail{padding:17px}.rail p{font-size:13px;color:var(--sub);margin-top:4px}.step{display:flex;gap:12px;margin:18px 0}.num{flex:none;border-radius:50%;background:#f1edff;color:var(--plum);font-size:12px;font-weight:bold;width:24px;height:24px;text-align:center;line-height:24px}
+.legend{display:flex;flex-wrap:wrap;gap:13px 18px;font-size:13px;margin:12px 0 0}.swatch{border-radius:3px;padding:0 4px;color:#282335;background:linear-gradient(177deg,transparent 11%,var(--color) 12% 88%,transparent 90%)}.red{--color:#ff8e92}.yellow{--color:#ffe460}.green{--color:#87e3a6}.sym{font-family:Arial,sans-serif;font-weight:700;color:#48318e;padding:0 4px}
+#controls{border-bottom:1px solid var(--line);padding:14px 19px 11px}.bar{gap:6px;margin:11px 0 8px}.bar button{font-size:13px;padding:5px 9px}.bar button[aria-pressed=true]{border-color:var(--plum);box-shadow:0 0 0 1px var(--plum)}.bar kbd{font-size:11px;color:var(--sub)}
+#lyrics{padding:12px 17px 26px;max-height:clamp(320px,46vh,780px);overflow:auto;scrollbar-width:thin;user-select:none}
+.line{display:flex;gap:10px;padding:8px 6px;align-items:flex-start;border-radius:9px;position:relative}.line.focus{background:#f8f7fe}.line.now .lineplay{color:var(--plum);background:#ebe6ff}.line.break{margin-top:14px;border-top:1px dashed var(--line)}.lineplay{font:12px/1.4 Consolas,monospace;padding:3px 4px;width:63px;min-height:32px;flex:none;color:#78768a;border:0;background:transparent}
+.words{display:flex;align-items:center;flex-wrap:wrap;gap:4px 2px;min-width:0}.char{border:1px solid transparent;outline:0;position:relative;padding:4px 2px 6px;min-height:37px;line-height:1.2;border-radius:5px;font-size:21px;cursor:pointer;display:inline-flex;align-items:center}.char:hover{background:#ede8ff}.char.sel{border-color:#7652d9;background:#f3efff}.char.cur{box-shadow:inset 0 -2px var(--plum)}.char.checked:after{content:'';position:absolute;border-radius:50%;height:4px;width:4px;bottom:0px;left:calc(50% - 2px);background:var(--mint)}
+.char[data-time]:before{content:'';position:absolute;left:0;top:2px;border:3px solid transparent;border-left-color:#8673cd;border-top-color:#8673cd}.char b{font-weight:500;border-radius:3px}.char i{font:600 15px/1 Arial;color:#44376b;margin-left:1px}.punct{font-size:18px;color:#625f71}
+#info{padding:13px 18px;border-top:1px solid var(--line);background:#fcfcff;border-radius:0 0 16px 16px}#selected{font-size:15px;max-width:185px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.tabs{margin:12px 0 8px;gap:5px}.tabs button{font-size:12px;padding:3px 8px;min-height:28px}.cue{width:100%;display:flex;justify-content:space-between;gap:10px;border:0;border-bottom:1px solid #efedf5;border-radius:6px;padding:10px 7px;font-size:13px}.cue .kind{font-size:12px;border-radius:5px;padding:2px 6px;background:#eeeafd;color:#5f47a5}.cue.gap .kind{background:#e7f6f2;color:#1b6a60}.cue.high .kind{background:#fff0db;color:#875c19}.cue.on{background:#f1edff}.cue .mono{color:#60567d}
+#cuetable{max-height:clamp(260px,41vh,600px);overflow:auto;scrollbar-width:thin;margin-top:10px}#cuehelp{font-size:12px}#cueempty{font-size:13px;color:var(--sub);padding:21px 4px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#282338;color:#fff;box-shadow:0 6px 20px #0002;padding:10px 21px;border-radius:9px;z-index:100;max-width:95%;width:max-content;font-size:14px;pointer-events:none}
+dialog{border:none;border-radius:18px;max-width:min(94vw,640px);width:100%;max-height:93vh;color:var(--ink);padding:24px;box-shadow:0 18px 80px #18102e33}dialog::backdrop{background:#1a142b64}dialog h2{font-size:19px}dialog h3{margin:17px 0 3px}dialog p{font-size:14px;color:var(--sub);margin:6px 0 12px}dialog textarea{height:40vh}#preview{max-width:min(95vw,940px);background:#f5f4f9}#paper{display:block;width:100%;height:auto;box-shadow:0 2px 14px #20183615}
+#printarea{display:grid;grid-template-columns:minmax(0,1fr) 212px;gap:25px;padding-top:17px}#printarea aside{align-self:start;position:sticky;top:0}#printarea button,#printarea select{width:100%;margin-bottom:10px}#printarea p{font-size:13px}.foot{font-size:12px;color:var(--sub);margin-top:13px}.notice{color:#7c5b22;background:#fff6e5;padding:9px 12px;border-radius:8px;margin-bottom:10px;font-size:13px}.err{color:#b22234;font-size:13px}.undo{font-size:17px;line-height:1}.key{background:#f4f2fa;padding:2px 5px;border:1px solid #e3dfef;border-radius:4px;font:13px Consolas}
+@media(max-width:1060px){.wrap{padding:0 2%}.grid{grid-template-columns:minmax(0,1fr) 286px;gap:10px}.rail{padding:14px}.byline{display:none}#controls{padding:12px}.bar button{padding:5px 8px}.pad{padding:16px}}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.wrap{padding:0 12px}.row{gap:6px}header .wrap{min-height:55px}.nav button{font-size:12px;padding:5px 8px}#deck{padding:12px}#drop{gap:12px}.bigicon{display:none}#lyrics{padding:10px 5px}.line{gap:4px}.char{font-size:20px}.trackname{max-width:70vw}#printarea{display:flex;flex-direction:column-reverse;gap:6px}#printarea aside{position:static;width:100%}dialog{padding:15px}#wave{height:92px}.sep{display:none}#name{min-width:150px}.bar kbd{display:none}.bar{gap:5px}.lineplay{width:53px}#transport button{padding:6px 8px}main{padding-top:12px!important}}
+.auto{background:#f4f2ff;padding:9px 12px;margin-top:12px;border-radius:10px;color:#493683;font-size:13px}#autoNote{margin-top:4px;color:#504e66}.char.proposed{border-bottom:2px dashed #7553bb}.char.proposed b{opacity:.85}#draft{accent-color:#6349bc}@media(max-width:680px){body{font-size:16px}.nav{display:grid;grid-template-columns:repeat(3,1fr);width:100%}#exportBtn{grid-column:span 1}.nav button{font-size:14px;min-height:40px}#drop{text-align:center}#choose{min-height:44px}input,textarea,select{font-size:16px!important}#lyrics{max-height:38vh}.rail{padding:12px}#controls{padding:9px}.sm{min-height:36px}.char{min-height:41px}.auto{padding:8px}dialog{max-height:88vh}}
+:root{--plum:#6042bc;--ink:#252039;--sub:#66637a;--line:#e3e0ee;--wash:#f6f5fb}
+body{-webkit-text-size-adjust:100%}
+.panel{box-shadow:0 4px 16px rgba(48,32,89,.035)}
+.logo{background:linear-gradient(140deg,#8265e4,#5233b2)}
+button,select,.char{touch-action:manipulation}
+button:active:enabled{filter:brightness(.94)}
+.grid>*,.row>*{min-width:0}
+#drop{background:linear-gradient(125deg,#f6f3ff,#faf9ff)}
+#drop:focus-visible{outline:3px solid #ac9aef}
+#choose,#start{min-height:44px;padding-inline:20px;border-radius:11px}
+#hear{background:var(--plum);color:white;border-color:var(--plum)}
+#lyrics,#cuetable,dialog{overscroll-behavior:contain}
+#lyrics{-webkit-user-select:none}
+#toast{bottom:calc(18px + env(safe-area-inset-bottom))}
+#draft{width:18px;height:18px;vertical-align:middle}
+#savePic{display:block;margin-top:10px}
+@media(max-width:820px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ #printarea aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:center}
+ #printarea aside>*{grid-column:1/-1;margin:0}
+ #printarea aside>label:first-child,#printarea #asPic{grid-column:1}
+ #printarea #cols,#printarea #download{grid-column:2}
+ #printarea #download{grid-row:3}
+ #printarea aside button{font-size:14px;min-height:44px;padding-inline:4px}
+ #printarea{gap:14px;padding-top:10px}
+ #paper{flex:none}
+}
+@media(max-width:680px){
+ header .wrap{padding-block:10px;gap:9px}
+ .logo{width:32px;height:32px;border-radius:10px}
+ .logo svg{width:23px;height:23px}
+ h1{font-size:19px}
+ .byline{display:block;font-size:12px;padding-left:10px}
+ .nav{grid-template-columns:1fr 1fr 1.44fr;gap:5px}
+ .nav button{font-size:13px;gap:3px;padding:4px;min-height:38px}
+ .nav .flat{color:var(--sub)}
+ #exportBtn{white-space:normal;line-height:1.25}
+ .nav .primary:disabled{opacity:1;background:#eeeafa;color:#70628f;border-color:#e7e1f5}
+ main.wrap{padding-top:10px!important;padding-bottom:calc(22px + env(safe-area-inset-bottom))!important}
+ #deck{padding:10px;margin-bottom:10px}
+ #drop{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:13px;text-align:left}
+ #drop .bigicon{display:grid;width:36px;height:36px;border-radius:12px}
+ .bigicon svg{width:22px;height:22px}
+ #drop h2{font-size:16px}
+ #choose{grid-column:1/-1;width:100%}
+ .pad,.rail{padding:14px}
+ #initial>p{margin:5px 0 10px}
+ #paste{height:clamp(144px,22vh,220px);line-height:1.55;margin:10px 0 12px}
+ #count{flex:1}
+ #start{padding-inline:14px;font-size:15px}
+ .sm,.tabs button{min-height:38px;font-size:13px}
+ #transport{display:grid;grid-template-columns:44px auto 1fr auto;gap:6px}
+ #play{width:44px;height:44px}
+ #zoom{grid-area:1/4}
+ #transport #back{grid-column:1/3}
+ #transport #forward{grid-column:3}
+ #transport #rate{grid-column:4}
+ #transport select{padding:4px;min-height:40px}
+ #loop{grid-column:1/3}
+ #clearClip{grid-column:3/5}
+ #clip,#pitchNote,#scaleNote{grid-column:1/-1}
+ #transport>span:empty{position:absolute}
+ #controls{padding:11px}
+ #name{min-width:95px}
+ #undo,#redo{width:38px;font-size:19px}
+ .auto .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #autoCount{grid-column:2/4}
+ .auto .spacer{position:absolute}
+ .auto button,.bar button{padding:4px;font-size:13px}
+ #pens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #pens button{min-height:40px;white-space:normal;line-height:1.3}
+ #lyrics{max-height:38vh;max-height:38dvh}
+ .line{padding:5px 2px}
+ .lineplay{min-height:42px}
+ .char{padding-inline:3px}
+ #info{padding:10px}
+ #info>.row{display:grid;grid-template-columns:1fr 1fr 1.16fr}
+ #info .spacer{position:absolute}
+ #stamp{grid-column:2/4}
+ #info button{padding:4px 2px;min-height:42px;font-size:13px}
+ #info>.row:last-child span{grid-column:1/-1}
+ .tabs button{padding-inline:8px}
+ .cue{min-height:46px;white-space:normal;text-align:left}
+ dialog{padding:13px;max-height:90dvh}
+ dialog h2{font-size:17px}
+ #picDlg b{flex:1;font-size:14px}
+}
+@media(max-width:360px){
+ .wrap{padding-inline:8px}
+ .nav button,#info button,.auto button{font-size:12px}
+ #exportBtn svg{width:13px}
+ #drop{padding:10px}
+ #transport{grid-template-columns:44px auto minmax(0,1fr) auto}
+ #clock{font-size:13px}
+ #dur{font-size:11px}
+}
+
+
+/* 歌词和工具栏共用相同墨色。正文对齐到中行，标记不挤占邻字空间。 */
+:root{--plum:#5f42bf;--line:#e4e1ef;--ink:#26213b;--wash:#f6f5fa}
+.nav button{font-weight:500}
+#start,.primary{font-weight:600}
+.grid{grid-template-columns:minmax(0,1fr) 372px}
+#guide h2,#guide .step h3{letter-spacing:.3px}
+#guide .step:last-child{margin-bottom:2px}
+#guide .step{margin:16px 0}
+#guide .step p{margin:1px 0}
+#guide .num{border-radius:9px}
+#demoCard{padding:16px 12px 13px;background:linear-gradient(145deg,#f9f8fe,#f5f3fc);border:1px solid #e7e1fa;border-radius:12px;margin:14px 0}
+#demoCard .words{justify-content:center;gap:3px}
+#demoCard .char{cursor:default;font-weight:500;font-size:22px}
+#demoCard .char:hover{background:transparent}
+#demoCard .row{margin-top:12px}
+#demoCard .sm{background:#fff;color:var(--plum);border-color:#d8cef4}
+#demoCard .sm:hover{background:#eee9ff}
+body.editing #guide{display:none}
+#vocalPalette:not([hidden])~#cuepanel{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+body.editing #deck:has(#player[hidden]){padding:0;border:0;box-shadow:none}
+body.editing #drop{padding:10px 16px;min-height:0;gap:12px;justify-content:flex-start}
+body.editing #drop .bigicon{height:34px;width:34px;border-radius:9px}
+body.editing #drop .bigicon svg{height:21px;width:21px}
+body.editing #drop h2{font-size:14px;margin-bottom:0}
+body.editing #drop #choose{margin-left:auto;min-height:35px;padding:5px 13px;font-size:13px;border-radius:8px}
+body:not(.hasTrack) .auto{display:none}
+#stats{color:#5f5876;font-variant-numeric:tabular-nums}
+#pens{margin-top:13px}
+#toolhint{max-width:100%}
+.char{display:inline-grid;grid-template-columns:minmax(0,auto) auto;grid-template-rows:0 auto 0;justify-items:center;align-items:center;max-width:100%;min-width:0;padding:4px 3px 6px;line-height:1.25;transition:background .12s;border-radius:6px}
+.char>b{grid-area:2 / 1;min-width:0}
+.char.layered{grid-template-rows:minmax(17px,auto) auto minmax(17px,auto)}
+.inkLane{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;max-width:100%;gap:2px;line-height:1.1}
+.inkLane.above{grid-area:1 / 1}
+.inkLane.below{grid-area:3 / 1}
+.inkLane.tail{grid-area:2 / 2;margin-left:2px}
+.vocalInk{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font:700 13px/1.15 Arial,"Microsoft YaHei",sans-serif}
+.tail .vocalInk{font-size:14px}
+.vocalInk[data-ink="vibrato"]{font:700 19px/.8 Arial}
+.vocalInk[data-ink="short"],.vocalInk[data-ink="run"],.vocalInk[data-ink="rise"],.vocalInk[data-ink="fall"]{font:700 16px/1 "Segoe UI Symbol","Microsoft YaHei",sans-serif}
+.vocalInk:is([data-ink="pp"],[data-ink="p"],[data-ink="mp"],[data-ink="mf"],[data-ink="f"],[data-ink="ff"],[data-ink="sfz"]){font:italic bold 16px/1 Georgia,serif}
+svg.fermata{width:1.22em;height:.93em;display:inline-block;vertical-align:middle}
+.char:focus-visible{outline:2px solid var(--plum)}
+#onWord{gap:5px;margin-bottom:10px}
+#onWord .sub{margin-right:4px}
+.wordPill{font-size:12px;min-height:27px;border-radius:7px;padding:3px 7px;gap:5px;background:white}
+.pillAction{font-size:15px;line-height:1}
+#lyrics{min-height:180px;padding-block:12px 16px}
+#lyrics .line{align-items:center;padding-block:5px}
+#lyrics .words{column-gap:4px}
+#lyrics .line.focus{background:#f8f7fe}
+#lyrics .line.focus .lineplay{color:var(--plum);font-weight:bold}
+#lyrics .char.sel{background:#f1edff;border-color:#7652d9;box-shadow:0 0 0 1px #7652d921}
+#lyrics .char.sel.cur{box-shadow:inset 0 -2px var(--plum)}
+#lyrics .lineplay{font-variant-numeric:tabular-nums}
+#symbols .dictionary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:10px}
+#symbols .dictionary>div{padding:9px 11px;background:#f8f7fc;border-radius:8px}
+#symbols .dictionary p{margin:1px 0 0;font-size:13px}
+#help summary{cursor:pointer;font-weight:600;color:var(--plum)}
+#symbols .dictionary .vocalInk{min-width:27px;font-size:15px}
+@media(max-width:1100px){
+ .grid{grid-template-columns:minmax(0,1fr) 330px}
+ #controls>.row:first-child{gap:6px}
+ #stats{font-size:11px}
+ #lyrics{padding-inline:10px}
+ #pens button{font-size:12px;padding:5px}
+}
+@media(max-width:820px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ #vocalPalette{padding:11px 13px;border-bottom:1px solid var(--line)}
+ body.editing .rail:has(#cuepanel[hidden]){display:none}
+ #lyrics{padding:8px 5px 10px;min-height:140px}
+ #lyrics .words{column-gap:2px}
+ .lineplay{width:56px}
+ .char{font-size:20px}
+ #onWord{margin-bottom:7px}
+ body.editing #drop{display:flex;flex-wrap:nowrap;padding:9px 10px;gap:8px;text-align:left}
+ body.editing #drop .bigicon{display:none}
+ body.editing #drop #choose{width:auto}
+ body.editing #drop h2{font-size:13px}
+ body.editing #drop p{overflow-wrap:anywhere}
+ #stats{font-size:12px}
+ .byline{display:block}
+}
+@media(max-width:680px){
+ .byline{font-size:11px}
+ #controls{padding:9px}
+ #stats{flex-basis:100%}
+ #pens{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:8px 0}
+ #pens button{padding:3px 1px;gap:1px;font-size:12px;min-height:37px}
+ #pens button .sym{padding:0 1px}
+ #pens button .swatch{padding:0 1px}
+ #toolhint+span{display:none}
+ #vocalPalette{padding:8px 9px}
+ #lyrics{min-height:130px;max-height:39vh;max-height:39dvh}
+ #lyrics .line{gap:3px}
+ .char{padding-inline:2px}
+ .lineplay{padding:1px;width:49px;font-size:11px}
+ #lyrics .line:has(.lineplay[title="选择本句"]) .lineplay{width:26px}
+ .foot{font-size:11px}
+}
+@media(max-width:360px){
+ #pens button{font-size:11px}
+ #lyrics .lineplay{font-size:10px}
+ #name{min-width:76px}
+ #lyrics .char{font-size:19px}
+}
+
+#vocalPalette{min-width:0;container-type:inline-size}
+.vocalTop{display:flex;align-items:center;gap:10px}
+.vocalTop h2{white-space:nowrap}
+#vocalSelection{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--plum);font-size:13px}
+#extendSelection{font-size:13px;min-height:30px;padding:3px 9px;gap:5px;color:var(--plum)}
+#extendSelection::before{content:'↔';font:600 17px/1 system-ui}
+#extendSelection[aria-pressed=true]{background:var(--plum);color:white;border-color:var(--plum)}
+.vocalTabs,.vocalGrid{display:grid;margin-top:10px}
+.vocalTabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:3px;border-radius:10px;background:var(--wash)}
+.vocalTabs button{font-size:13px;line-height:1.3;min-height:30px;padding:3px 0;border-color:transparent;border-radius:7px;background:transparent;color:var(--sub)}
+.vocalTabs button[aria-selected=true]{background:white;color:var(--plum);border-color:#ebe6fa;box-shadow:0 1px 4px #30205913;font-weight:700}
+.vocalGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.vocalGrid .vocalTool{
+  position:relative;min-width:0;min-height:40px;gap:7px;padding:4px 2px;
+  font-size:13px;font-weight:500;line-height:1.3;color:var(--ink);border-radius:9px;
+  border-color:transparent;background:var(--wash);
+  background:color-mix(in srgb,var(--tone) 8%,white)
+}
+.vocalSign{position:relative;display:inline-flex;align-items:center;color:var(--tone);font:700 17px/1.1 Georgia,"Times New Roman","Microsoft YaHei UI",serif}
+.vocalSign .fermata{width:21px;height:16px}
+.vocalSign .fermataText{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.vocalTool:is([data-vocal=vibrato],[data-vocal=rise],[data-vocal=fall],[data-vocal=growl],[data-vocal=spoken],[data-vocal=cresc],[data-vocal=dim],[data-vocal=accent]) .vocalSign{font-size:21px}
+#vocalGrid-power .vocalSign,[data-vocal=trill] .vocalSign{font-style:italic}
+.vocalTool:hover:enabled{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 12%,white)}
+.vocalTool:is([aria-pressed=true],[aria-pressed=mixed]){
+  border-color:var(--tone);box-shadow:inset 0 0 0 .5px var(--tone);font-weight:600;
+  background:color-mix(in srgb,var(--tone) 13%,white)
+}
+.vocalTool:is([aria-pressed=true],[aria-pressed=mixed])::after{
+  content:'✓';position:absolute;top:0;right:0;display:grid;place-items:center;
+  width:13px;height:13px;border-radius:0 7px 0 6px;color:white;background:var(--tone);
+  font:700 10px/1 system-ui
+}
+.vocalTool[aria-pressed=mixed]::after{content:'−'}
+.vocalHint{margin-top:9px;font-size:12px;line-height:1.55;color:var(--sub);overflow-wrap:anywhere}
+#vocalAlias{display:block;color:var(--ink);font-weight:600}
+@container (max-width:300px){
+  .vocalGrid .vocalTool{gap:4px;font-size:12px}
+  .vocalSign{font-size:16px}
+  .vocalTop{gap:6px}
+  #vocalSelection{font-size:12px}
+}
+@media(max-width:820px){
+  .vocalTabs button,#extendSelection{min-height:34px}
+  .vocalGrid .vocalTool{min-height:42px}
+}
+
+</style>
+</head>
+<body>
+<header><div class="wrap row spread">
+<div class="row"><div class="logo"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.7"><path d="M4 12v6m5-12v17m6-20v24M21 9v12m5-9v6"/></svg></div><h1>听句 2.1</h1><span class="byline">歌词标记助手</span></div>
+<div class="row nav"><button id="copyPage" class="tint">分享链接</button><button id="helpBtn" class="flat">使用说明</button><button id="newBtn" class="flat">新建</button><button id="loadBtn">打开进度</button><button id="saveBtn" disabled>保存进度</button><button id="exportBtn" class="primary" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 2h10l4 4v16H5zM14 2v6h5M8 12h8M8 16h6"/></svg>A4 预览与导出</button></div>
+</div></header>
+<main class="wrap">
+<input hidden type="file" id="audioFile" ><input hidden type="file" id="textFile" accept=".lrc,.txt,text/plain"><input hidden type="file" id="jsonFile" accept=".json,application/json">
+<div class="notice" id="restore" hidden></div>
+<section class="panel" id="deck">
+<div id="drop" class="row" tabindex="0" role="button" aria-label="选择或拖入原唱录音">
+<span class="bigicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v7H5q-2 0-2-2zm18 0h-4v7h2q2 0 2-2z"/></svg></span>
+<div><h2 id="dropTitle">导入原唱，逐句复听</h2><p id="dropText" class="sub">可选 · 支持 MP3、WAV 等格式。也可直接导入歌词做标记。</p></div>
+<button class="primary" id="choose">选择音频</button>
+</div>
+<div id="player" hidden>
+<div class="row"><span class="trackname" id="track"></span><button id="replace" class="sm flat">更换录音</button><span class="spacer"></span><span id="analysis" class="status" aria-live="polite"></span><progress id="prog" max="100" value="0"></progress></div>
+<canvas id="wave" aria-label="音量波形和音高走势，点击跳转，拖选一段复听"></canvas><canvas id="overview" aria-label="全曲总览"></canvas>
+<div class="row" id="transport">
+<button class="primary" id="play" title="播放或暂停（空格）" aria-label="播放或暂停">▶</button>
+<span id="clock">00:00.00</span><span id="dur" class="sub mono"></span>
+<button class="sm" id="back" title="后退半秒">−0.5 秒</button><button class="sm" id="forward" title="前进半秒">+0.5 秒</button>
+<select id="rate" aria-label="播放速度"><option value=".5">0.5 倍</option><option value=".65">0.65 倍</option><option value=".75">0.75 倍</option><option value=".85">0.85 倍</option><option value="1" selected>原速</option><option value="1.25">1.25 倍</option></select>
+<button id="loop" class="sm" aria-pressed="false">循环</button><button class="sm" id="clearClip" hidden>清除选段</button><span id="clip" class="sub"></span>
+<span class="spacer"></span><span class="sub mono" id="pitchNote"></span><span class="sub" id="scaleNote">点击跳转，拖选复听</span>
+<select id="zoom" class="sm" aria-label="波形显示范围"><option value="3">3 秒</option><option value="10" selected>10 秒</option><option value="30">30 秒</option><option value="0">全曲</option></select>
+</div></div>
+<audio id="au" preload="auto"></audio>
+</section>
+<div class="grid"><section class="panel">
+<div class="pad" id="initial">
+<div class="row spread"><h2>导入歌词</h2><button id="openText" class="sm tint">打开 TXT / LRC</button></div>
+<p class="sub">每行一句。导入带时间的 LRC，可直接定位并复听。</p>
+<input type="text" id="name0" maxlength="90" style="width:100%" placeholder="歌名（可选）" aria-label="歌名">
+<textarea id="paste" spellcheck="false" placeholder="在这里粘贴中文歌词…&#10;&#10;可以使用纯文本，或带时间的 LRC 歌词。&#10;请粘贴不含拼音的版本。"></textarea>
+<div class="row spread"><span id="count" class="sub">歌词和录音仅在本机处理</span><button class="primary" id="start">开始标记</button></div>
+</div>
+<div id="editor" hidden>
+<div id="controls">
+<div class="row"><input type="text" id="name" maxlength="90" placeholder="歌名" aria-label="歌名"><button class="sm" id="editBtn">编辑歌词</button><button class="sm undo" id="undo" title="撤销 Ctrl+Z">↶</button><button class="sm undo" id="redo" title="重做 Ctrl+Y">↷</button><span id="stats" class="sub"></span></div>
+<section class="auto"><div class="row"><b>自动标记</b><span id="autoCount"></span><span class="spacer"></span><button class="sm flat" id="autoToggle">隐藏候选</button><button class="sm" id="skipAuto">下一候选</button><button class="sm primary" id="approve">采纳所选</button></div><div id="autoNote"></div></section><div class="row bar" id="pens"></div>
+<div class="row spread"><span id="toolhint" class="sub"></span><span class="sub">绿点为已核听，紫角为有时间</span></div>
+</div>
+<div id="lyrics" role="group" aria-label="逐字歌词"></div>
+<div id="info"><div id="onWord" class="row" hidden></div>
+<div class="row"><b id="selected"></b><span id="stamp" class="sub"></span><span class="spacer"></span><button class="sm tint" id="hear">复听所选</button><button class="sm" id="check">确认无标记</button><button class="sm tint" id="nextWord" title="跳过已核听的字，有对应时间时自动复听">下一未核字 N</button></div>
+<div class="row" style="margin-top:9px"><button id="tapLine" class="sm">记句首 J</button><button id="tapChar" class="sm">记字头 K</button><button id="untap" class="sm">清除时间</button><span class="sub">播放时按键记录并移到下一个位置</span></div>
+</div>
+</div>
+</section>
+<aside class="panel rail">
+<section id="vocalPalette" aria-label="声乐标记" hidden></section>
+<div id="guide">
+<h2>声乐标记</h2>
+<div id="demoCard">
+ <div id="demoLine" class="words" aria-label="标记示例"></div>
+ <div class="row spread"><span class="sub">5 类唱法 · 32 个符号</span><button id="demo" class="sm">试用示例 →</button></div>
+</div>
+<div class="step"><b class="num">1</b><div><h3>选字或连选一段</h3><p>点一个字，或点「连选」后再点末字。</p></div></div>
+<div class="step"><b class="num">2</b><div><h3>点符号标记唱法</h3><p>声区、修饰、呼吸、力度和特殊唱法可以叠加，再点同一符号可取消。</p></div></div>
+<div class="step"><b class="num">3</b><div><h3>保存进度，导出练唱稿</h3><p>进度可接着改，图片和 A4 彩色 PDF 会附上用到的符号与图例。</p></div></div>
+</div>
+<div id="cuepanel" hidden>
+<div class="row spread"><h2>待听片段</h2><span id="cuecount" class="sub"></span></div>
+<p id="cuehelp">点击片段复听。混音中的伴奏也会产生音高和停顿，高音和停顿不能直接证明假声或换气。</p>
+<div id="tabs" class="row tabs"></div>
+<div class="row"><button id="prev" class="sm">上一处</button><button id="next" class="sm tint">下一处</button><button id="near" class="sm flat">靠近播放点</button></div>
+<div id="cuetable"></div></div>
+</aside></div>
+<div class="foot row spread"><span id="localStatus">离线处理 · 音频不会上传</span><span>空格 播放 / 暂停　← → 选字　1–6 标记　Ctrl+Z 撤销</span></div>
+</main>
+<dialog id="picDlg"><div class="row spread"><b>长按图片保存或发送给朋友</b><button data-close>返回</button></div><img id="savePic" alt="练唱稿" style="width:100%;-webkit-touch-callout:default"></dialog><dialog id="symbols"><div class="row spread"><h2>声乐符号表</h2><button class="sm" data-close>关闭</button></div>
+<p>同形符号在歌词和练唱稿中附短名。&gt;弱 表示渐弱，&gt;重 表示重音，×怒 表示怒音，×白 表示念白。大写 F 是气声，小写 f 是强。</p>
+<div id="dictionary"></div></dialog>
+<dialog id="help"><div class="row spread"><h2>使用说明</h2><button class="sm" data-close>关闭</button></div>
+<h3>用彩色符号速记</h3>
+<p>只用纯歌词也能标记。先点一个字，再点「声乐标记」中的符号。点同一按钮可取消。连选一段时先点首字，再点「连选」和末字，或按住 Shift 点末字。半选状态显示短横，点击可补齐。</p>
+<p>声区主体、六档力度和渐强渐弱各自单选。气声、气泡音和其他技巧可以叠加。字上是声区、修饰和特殊唱法，字后是气口，字下是力度、颤音和保持等。H 与红底假声、V 与换气共用标记。上方六支笔仍可连续点字涂标。</p>
+<p>声乐符号由你听辨后标注，不会改变录音。点击彩色短签可以取消该标记。旧版 JSON 可从「打开进度」导入，含新符号的进度请用 2.1 打开。</p>
+<button id="showSymbols" class="sm tint">查看 32 个符号与唱法</button>
+<h3>1　准备同一版本的录音和歌词</h3><p>选择本机 WAV、MP3 等音频，再粘贴歌词或打开 TXT、LRC。程序不联网搜索歌词，也不从演唱中自动听写。请使用无拼音原文。支持 [分:秒.百分秒] 行时间和 &lt;分:秒.百分秒&gt; 字时间。时间必须依次递增。</p>
+<h3>2　减速、定位和反复听</h3><p>上方波形中紫线为估计音高，浅色柱为音量，下方为全曲。拖动上方波形选择片段，点「循环」反复播放。右栏只根据声音变化提供复听位置。高音区未必是假声，静音也不能证明换气，伴奏可能影响所有结果。</p>
+<p>纯文本可边播放边按 <b>J</b> 记录每句开头，逐字可按 <b>K</b> 记字头。每次记录后自动前进。要改时间，暂停后在波形上点准位置，再选择字并按 K。点左侧行号复听整句。选字后按回车复听到下个时间点，缺少边界时会提示。自动定位参考有声段、起音与音高变化，未使用语音识别。请优先用逐字 LRC 或按 K 修正时间。</p>
+<h3>3　核对自动标记</h3><p>黄底表示可能的旋律骨干音，绿底表示可能的装饰音、过渡音或滑音。虚线候选由录音中的稳定音段、短音与滑动推算。混音、前奏、重复句及一字多音会造成偏差。点候选字复听，按「采纳所选」确认，或按「确认无标记」排除。候选随录音重算，已确认的内容随进度保存。</p><p>「选字」模式点字后按 1–6，或选一支笔直接点字。按住 Shift 再点末字可连续标记一段。再次点同一标记可取消。多种颜色可分层，↓、V、/ 放在对应字后。句间换气可点前一句末字。<b>0</b> 清除标记，<b>空格</b> 播放或暂停，<b>← →</b> 换字，<b>Ctrl+Z / Ctrl+Y</b> 撤销、重做。</p>
+<p>没有特殊唱法的字，可点「确认无标记」或按 <b>G</b>。按 <b>N</b> 跳到下一个未核听的字。已记字头时会自动复听，有句首时间时可复听所在句。点击播放时，Hz 读数是录音中的估计频率，可能来自伴奏。</p><p>不确定的字请先留白。绿点记录你的核听进度。程序不替你判定主音、辅音、声区或气息。</p>
+<h3>4　保存与打印</h3><p>「保存进度」下载 JSON，含歌词、录音识别信息、时间和标记，不含录音。换电脑时同时保留音频与 JSON。浏览器允许时会在本机暂存一个项目，「新建」清除这份暂存。请定期下载进度。</p><p>「A4 预览与导出」直接生成带图例的彩色单页 PDF。PDF 使用高清图像，便于打印，不能在里面编辑文字。超长歌词可按需要改行或调分栏。</p>
+</dialog>
+<dialog id="edit"><div class="row spread"><h2>编辑原文</h2><button class="sm" data-close>取消</button></div><p>只改标点、空格和分行时，保留逐字标记与时间。改动演唱文字会要求确认重置，建议先保存进度。</p><textarea id="changed" spellcheck="false"></textarea><div class="row spread" style="margin-top:12px"><button id="replaceText">导入 TXT / LRC</button><button id="apply" class="primary">应用修改</button></div></dialog>
+<dialog id="preview"><div class="row spread"><h2>单页打印预览</h2><button data-close class="sm">返回标记</button></div><div id="printarea">
+<canvas id="paper" aria-label="A4 彩色歌词预览"></canvas><aside><label for="cols"><b>分栏</b></label><select id="cols"><option value="0">自动适配</option><option value="1">单栏</option><option value="2">双栏</option><option value="3">三栏</option></select>
+<label><input type="checkbox" id="draft"> 包含自动候选（待核稿）</label><button id="asPic" class="tint">查看长按保存图</button><p id="layout"></p><div class="notice" id="warning"></div><button id="download" class="primary">下载彩色 PDF</button><p>默认仅打印已确认标记。勾选后会在标题注明待核。打印请选择 A4 纵向、彩色、实际大小。</p></aside></div></dialog>
+<div id="toast" hidden role="status"></div>
+<script>
+'use strict';
+
+// 音频分析独立运行。只输出物理测量和待听时间段，不操作歌词。
+function* analyseWorker({samples:x,rate:sr}){
+    const hop=Math.round(sr/100), frames=Math.floor(x.length/hop);
+    if(frames<20)throw Error('short');
+    const rms=new Float32Array(frames),peak=new Float32Array(frames),pitch=new Float32Array(Math.ceil(frames/2));
+    const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+    function quantile(a,p){return a[Math.min(a.length-1,Math.floor(a.length*p))]||0}
+    let mx=0;
+    for(let i=0;i<frames;i++){
+      if(i%512===0)yield 3;
+      let ss=0,pk=0;
+      for(let j=i*hop;j<(i+1)*hop;j++){let v=x[j];ss+=v*v;pk=Math.max(pk,Math.abs(v))}
+      rms[i]=Math.sqrt(ss/hop);peak[i]=pk;mx=Math.max(mx,pk);
+    }
+    let levels=rms.slice().sort(),p90=quantile(levels,.9),gate=Math.max(.0001,p90*.035);
+    // YIN 累积均值归一化差分，每 20 ms 分析一个窗口。
+    const minLag=Math.ceil(sr/900),maxLag=Math.floor(sr/72),win=Math.round(.038*sr),d=new Float64Array(maxLag+2);
+    for(let i=0;i<pitch.length;i++){
+      if(i%16===0)yield Math.round(4+89*i/pitch.length);
+      let at=i*2*hop-Math.floor(win/2);
+      if(at<0||at+win+maxLag+2>=x.length||rms[i*2]<gate)continue;
+      let total=0,chosen=0;
+      d[0]=1;
+      for(let lag=1;lag<=maxLag+1;lag++){
+        let s=0;
+        for(let j=at;j<at+win;j+=2){let a=x[j]-x[j+lag];s+=a*a}
+        total+=s; d[lag]=total?s*lag/total:1;
+        if(lag>minLag&&d[lag-1]<.16&&d[lag-1]<=d[lag]){chosen=lag-1;break}
+      }
+      if(!chosen)continue;
+      let a=d[chosen-1],b=d[chosen],c=d[chosen+1],adj=.5*(a-c)/(a-2*b+c||1);
+      pitch[i]=sr/(chosen+clamp(adj,-.5,.5));
+    }
+    let med=pitch.slice();
+    for(let i=1;i<pitch.length-1;i++){
+      if(i%512===0)yield 94;
+      if(!pitch[i])continue;
+      let a=[pitch[i-1],pitch[i],pitch[i+1]].sort((a,b)=>a-b);
+      med[i]=a[1]&&Math.abs(Math.log2(a[1]/pitch[i]))<.18?a[1]:0;
+    }
+    let voiced=med.filter(v=>v>0).sort(), hi=quantile(voiced,.88),lo=quantile(voiced,.05);
+    const cues=[];
+    const add=(kind,start,end,value)=>cues.push({kind,start,end,value});
+    // 仅保留两边有声、相对安静的短间隔。混音中可能没有可辨的空隙。
+    const quiet=Math.max(.00015,Math.min(p90*.16,Math.max(p90*.05,quantile(levels,.15)*1.2)));
+    let quietStart=-1;
+    for(let i=2;i<frames-2;i++){
+      if(i%512===0)yield 95;
+      const low=(rms[i-1]+rms[i]+rms[i+1])/3<quiet;
+      if(low){if(quietStart<0)quietStart=i;continue}
+      if(quietStart<0)continue;
+      let start=quietStart;quietStart=-1;
+      if(i-start<12||i-start>120||start<20||i>frames-20)continue;
+      let left=0,right=0;
+      for(let n=0;n<20;n++){left+=rms[start-1-n];right+=rms[i+n]}
+      if(Math.min(left,right)/20>quiet*1.6)add('gap',start/100,i/100,Math.round((i-start)*10));
+    }
+    // 连续且方向一致的音高移动，排除突跳。
+    for(let i=0;i<med.length-8;i++){
+      if(i%512===0)yield 96;
+      if(!med[i])continue;
+      let path=0,chosen=0,net=0;
+      for(let j=i+1;j<=i+18&&j<med.length;j++){
+        if(!med[j])break;
+        let step=12*Math.log2(med[j]/med[j-1]);if(Math.abs(step)>1.25)break;
+        path+=Math.abs(step);
+        let diff=12*Math.log2(med[j]/med[i]);
+        if(j-i>=6&&Math.abs(diff)>=1.7&&Math.abs(diff)>path*.77&&Math.abs(diff)>Math.abs(net)){
+          chosen=j;net=diff;
+        }
+      }
+      if(chosen){add(net>0?'rise':'fall',i*.02,chosen*.02,Math.abs(net).toFixed(1));i=chosen+5}
+    }
+    // 取本段有周期信号的相对高音区，不能由此判断发声方法。
+    if(hi>lo*1.07&&voiced.length>=40){
+      for(let i=0;i<med.length;i++){
+        if(med[i]<hi)continue;
+        let j=i+1,max=med[i],miss=0,last=i;
+        for(;j<med.length;j++){
+          if(med[j]<hi*.97){if(++miss>=3)break}
+          else{miss=0;last=j;max=Math.max(max,med[j])}
+        }
+        if(last-i>=10)add('high',i*.02,(last+1)*.02,Math.round(max));
+        i=last;
+      }
+    }
+    cues.sort((a,b)=>a.start-b.start);
+    return {peak,rms,pitch:med,cues,mx,voiced:voiced.length,lo:Math.max(65,lo*.75),hi:Math.max(160,hi*1.28,lo*1.6)};
+}
+function runAnalysisJob(ev){
+  const job=analyseWorker(ev.data);
+  let last=0;
+  for(;;){
+    const {value,done}=job.next();
+    if(done)return self.postMessage(value,[value.peak.buffer,value.pitch.buffer]);
+    if(last!==value)self.postMessage({progress:last=value});
+  }
+}
+const $=id=>document.getElementById(id), au=$('au'), wave=$('wave'), overview=$('overview');
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),nil=x=>x===null||x===undefined;
+const fmt=(t,n=2)=>{if(!Number.isFinite(t))return '—';const u=10**n,v=Math.round(Math.max(0,t)*u);return String(Math.floor(v/(60*u))).padStart(2,'0')+':'+(v%(60*u)/u).toFixed(n).padStart(n?3+n:2,'0')};
+const make=(tag,cl='',txt='')=>{let e=document.createElement(tag);e.className=cl;e.textContent=txt;return e};
+const btn=(txt,cl='',fn)=>{let e=make('button',cl,txt);if(fn)e.onclick=fn;return e};
+let msgTimer;
+function say(msg){clearTimeout(msgTimer);let el=$('toast');el.textContent=msg;el.hidden=false;let top=document.querySelector('dialog[open]')||document.body;top.append(el);msgTimer=setTimeout(()=>el.hidden=true,3800)}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('helpBtn').onclick=()=>$('help').showModal();
+const COLORS=['#ff8e92','#ffe460','#87e3a6'],SIGNS=['↓','V','/'],LABELS=['假声','主音','辅音及滑音','下叹','换气','声断气不断'];
+const glyph=c=>/[\p{L}\p{N}]/u.test(c);
+let rows=[],chars=[],raw='',sel=0,anchor=0,pen=0,historyBack=[],historyNext=[],audioRef=null,pendingRef=null,dirty=false;
+let duration=0,data=null,worker=null,mediaUrl='',version=0,clip=null,loop=false,windowStart=0,windowSize=10,drag=null;
+let live=-1,follow=-1,cueType='all',activeCue=null,filtered=[],resumeDraft=null;
+// 符号、别名和唱法提示共用一份词表，存档按 ID 区分同形符号。
+const VOCALS = [
+  ['chest','voice','C','胸声','Chest · 实 / 真声','声音厚实，保持扎实的力度。','#93452c','register'],
+  ['head','voice','H','头声','Head · 假 / 假声','音色轻盈，感受靠上的共鸣。','#b23461','register','H',1],
+  ['mix','voice','M','混声','Mix · 混 / 平衡混声','平衡厚度与明亮度，衔接两个声区。','#6940bc','register'],
+  ['lm','voice','LM','弱混','Light Mix · 弱混声','轻柔地混合，适合叙述或柔化高音。','#3461ad','register'],
+  ['soft','voice','S','轻声','Soft · 轻 / 气声化混声','减轻音色，保留柔和的气息感。','#147572','register'],
+  ['sm','voice','SM','强混','Strong Mix · 强混声','增强混声的密度和穿透感。','#a23d77','register'],
+  ['belt','voice','B','喊唱','Belting · 喊 / 高位置强混','在高潮突出明亮、有力的音色。','#b13935','register'],
+  ['airy','voice','F','气声','Falsetto / Breathy · 气','带一点叹息感，拉近叙述的距离。','#216a90'],
+  ['fry','voice','Fry','气泡音','Vocal Fry · 气泡','句首轻起或句尾自然衰减。','#635095'],
+  ['vibrato','style','~','颤音','Vibrato · 波浪线','在长音上加入自然起伏。','#205ea3'],
+  ['rise','style','↗','上滑','Slide · 上行滑音','从较低的音平滑地唱向目标音。','#136ca3'],
+  ['fall','style','↘','下滑','Glissando · 下行滑音','尾音向下滑，带出叹息感。','#3653ad'],
+  ['run','style','⌒','转音','Riff & Runs · 连音','一个字连唱多个音，中间不换气。','#3d4e9f'],
+  ['cry','style','？','哭腔','Cry / Sob · 钩','轻带哭腔，突出委屈或深情的语气。','#834293'],
+  ['growl','style','×','怒音','Growl / Distortion · 撕裂音','突出粗粝的音色和情绪张力。','#ad3037','','×怒'],
+  ['breath','breath','V','换气','V / ’ · 快速吸气','唱完整个字再快速换气，不抢拍。','#007466','','V',16],
+  ['pause','breath','//','气口','气口 / 全休止','完全收声，稍停后重新调整呼吸。','#15665d'],
+  ['short','breath','▽','顿音','▽ / · · 跳音','轻巧短促，约唱原时值的一半。','#09736c'],
+  ['hold','breath','—','保持音','Tenuto · 保持','唱足时值，声音平稳饱满。','#225f68'],
+  ['pp','power','pp','很弱','Pianissimo · 很弱','用很轻的音量，保留清晰的字头。','#755893','level'],
+  ['p','power','p','弱','Piano · 弱','轻声诉说，维持安静的氛围。','#805281','level'],
+  ['mp','power','mp','中弱','Mezzo piano · 中弱','略轻于中等力度。','#8d4b66','level'],
+  ['mf','power','mf','中强','Mezzo forte · 中强','略强于中等力度，推动情绪。','#995017','level'],
+  ['f','power','f','强','Forte · 强','用明晰、有力的声音突出情绪。','#ab460c','level'],
+  ['ff','power','ff','很强','Fortissimo · 很强','以饱满的音量唱出高潮。','#ad3321','level'],
+  ['cresc','power','<','渐强','cresc. · Crescendo','声音由小到大，气息逐步增强。','#a34e06','slope'],
+  ['dim','power','>','渐弱','dim. · Diminuendo','声音逐渐减弱，保持音高稳定。','#915018','slope','>弱'],
+  ['accent','power','>','重音','Accent · 咬字强调','在这个字的起点突出重音。','#b52e3c','','>重'],
+  ['sfz','power','sfz','突强','sf / sfz · Sforzando','在这个音上突然加强力度。','#a83b0c'],
+  ['fermata','special','𝄐','延长','Fermata · 自由延长','根据情感和伴奏，自由延长这个音。','#7a3e91'],
+  ['trill','special','tr','交替颤音','Trill · 颤音记号','主音和上方二度音快速交替。','#99417e'],
+  ['spoken','special','×','念白','Spoken / Sprechgesang · 半说半唱','用说话的语调带出音高。','#5242a2','','×白']
+].map(([id,group,symbol,label,aliases,tip,color,slot='',print=symbol,bit=0])=>
+  ({id,group,symbol,label,aliases,tip,color,slot,print,bit}));
+const VOCAL_BY_ID = new Map(VOCALS.map(d=>[d.id,d]));
+
+const STORAGE='tingju-vocals-auto1';
+const NO_VOCALS=Object.freeze([]);
+function vocalOn(w,id){
+  const d=VOCAL_BY_ID.get(id);
+  return !!(d&&w&&(d.bit?w.mask&d.bit:w.vocal.includes(id)));
+}
+function vocalMarks(w){return VOCALS.filter(d=>vocalOn(w,d.id))}
+function hasInk(w){return !!(w.mask||w.vocal.length)}
+function setVocal(w,d,on){
+  if(d.bit)w.mask=on?w.mask|d.bit:w.mask&~d.bit;
+  else if(on)w.vocal=Object.freeze([...w.vocal,d.id]);
+  else w.vocal=w.vocal.length===1?NO_VOCALS:Object.freeze(w.vocal.filter(id=>id!==d.id));
+}
+function toggleVocal(id){
+  const d=VOCAL_BY_ID.get(id);
+  if(!d||!chars.length)return;
+  const list=range(),unset=list.every(w=>vocalOn(w,id));
+  const peers=d.slot&&!unset?VOCALS.filter(x=>x.slot===d.slot&&x!==d):[];
+  change(list,w=>{
+    if(!unset&&vocalOn(w,id))return;
+    for(const peer of peers)if(vocalOn(w,peer.id))setVocal(w,peer,false);
+    setVocal(w,d,!unset);
+    w.ok=hasInk(w);
+  });
+}
+function readVocals(ids,w,version){
+  if(!Array.isArray(ids)||ids.length>VOCALS.length||((version===1||!w.ok)&&ids.length))
+    throw Error('唱法标记数据无效');
+  if(!ids.length)return NO_VOCALS;
+  const seen=new Set(),slots=new Set();
+  for(const d of VOCALS)if(d.slot&&(d.bit&w.mask))slots.add(d.slot);
+  for(const id of ids){
+    const d=VOCAL_BY_ID.get(id);
+    if(!d||d.bit||seen.has(id)||(d.slot&&slots.has(d.slot)))throw Error('唱法标记重复或冲突');
+    seen.add(id);if(d.slot)slots.add(d.slot);
+  }
+  return Object.freeze(ids.slice());
+}
+function parse(text){
+  const tt='(\\d{1,3}):([0-5]?\\d(?:[.:]\\d{1,3})?)',lineRe=new RegExp('^\\['+tt+'\\]'),wordRe=new RegExp('^<'+tt+'>');
+  const time=m=>Number(m[1])*60+Number(m[2].replace(':','.'));
+  let name='',offset=0,bare=[],br=false,hasTime=false;
+  for(let line of text.replace(/^\uFEFF/,'').replace(/\r/g,'').split('\n')){
+    let s=line.trim();if(!s){br=true;continue}
+    let meta=s.match(/^\[([a-zA-Z]+)\s*:(.*?)\]$/);
+    if(meta){if(meta[1].toLowerCase()==='ti')name=meta[2].trim();if(meta[1].toLowerCase()==='offset')offset=(parseInt(meta[2])||0)/1000;continue}
+    let m,starts=[];
+    while((m=s.match(lineRe))){starts.push(time(m));s=s.slice(m[0].length).trimStart()}
+    if(!s)continue;
+    if(!starts.length)starts=[null];else hasTime=true;
+    for(const t of starts){
+      let words=[],pending=t,part=s;
+      while(part.length){
+        m=part.match(wordRe);
+        if(m){pending=time(m)+(t===null?0:t-starts[0]);part=part.slice(m[0].length);hasTime=true;continue}
+        const c=String.fromCodePoint(part.codePointAt(0));part=part.slice(c.length);
+        const markable=glyph(c);
+        words.push({c,t:markable?pending:null,mask:0,ok:false,vocal:NO_VOCALS,markable});
+        if(markable)pending=null;
+      }
+      if(words.length)bare.push({words,br,sort:t});br=false;
+    }
+  }
+  if(bare.length&&bare.every(r=>r.sort!==null))bare.sort((a,b)=>a.sort-b.sort);
+  let flat=[],last=-1,bad=0,out=[];
+  for(let r of bare){
+    let row={words:r.words,br:r.br&&out.length>0,first:flat.length};
+    for(let w of r.words){
+      if(!w.markable)continue;
+      if(w.t!==null){w.t=Math.max(0,+(w.t-offset).toFixed(3));if(w.t<=last){w.t=null;bad++}else last=w.t}
+      w.id=flat.length;w.line=out.length;flat.push(w)
+    }
+    row.end=flat.length;out.push(row);
+  }
+  return {out,flat,name,hasTime,bad,plain:out.map(r=>(r.br?'\n':'')+r.words.map(w=>w.c).join('')).join('\n')};
+}
+function identity(ref){return ref?ref.id||ref.name+'|'+ref.size:''}
+function project(){
+  const p={app:'tingju',v:1,title:$('name').value,lyrics:raw,
+    recording:audioRef||pendingRef,positions:chars.map(w=>[w.t,w.mask,w.ok]),cursor:sel};
+  if(chars.some(w=>w.vocal.length)){p.v=2;p.vocals=chars.map(w=>w.vocal.slice())}
+  return p;
+}
+function cache(){
+  if(!chars.length)return;
+  dirty=true;
+  try{localStorage.setItem(STORAGE,JSON.stringify(project()));$('localStatus').textContent='已暂存到本机 · 建议另存进度文件'}catch{$('localStatus').textContent='本机暂存不可用，请点击「保存进度」'}
+}
+function resetHistory(){historyBack=[];historyNext=[];buttons()}
+function buttons(){$('undo').disabled=!historyBack.length;$('redo').disabled=!historyNext.length}
+function change(list,fn){
+  const diffs=[];
+  list.forEach(w=>{
+    let old=[w.t,w.mask,w.ok,w.vocal];fn(w);
+    if(w.t!==old[0]||w.mask!==old[1]||w.ok!==old[2]||w.vocal!==old[3])diffs.push([w.id,old,[w.t,w.mask,w.ok,w.vocal]]);
+  });
+  if(!diffs.length)return;
+  if(typeof extendNext!=='undefined')extendNext=false;
+  historyBack.push(diffs);if(historyBack.length>240)historyBack.shift();
+  historyNext=[];refresh(diffs);cache();
+}
+function refresh(diffs){if(diffs.some(x=>x[1][0]!==x[2][0]))autoRun();
+  let lines=new Set();for(let [id] of diffs){paintChar(chars[id]);lines.add(chars[id].line)}
+  for(let i of lines)paintLine(i);
+  live=-2;follow=-1;buttons();updateInfo();sync();
+}
+function undo(redo){
+  let from=redo?historyNext:historyBack,to=redo?historyBack:historyNext;
+  let d=from.pop();if(!d)return;
+  d.forEach(v=>{let w=chars[v[0]];[w.t,w.mask,w.ok,w.vocal]=v[redo?2:1]});
+  to.push(d);refresh(d);select(d[0][0]);cache();
+}
+$('undo').onclick=()=>undo(false);$('redo').onclick=()=>undo(true);
+function install(p,title,idx=0){
+  initEditorUI();
+  rows=p.out;chars=p.flat;raw=p.plain;sel=anchor=clamp(idx,0,chars.length-1);
+  $('name').value=(title||p.name||'').slice(0,90);$('editor').hidden=false;$('initial').hidden=true;$('restore').hidden=true;
+  $('exportBtn').disabled=$('saveBtn').disabled=false;
+  guesses=[];resetHistory();drawLyrics();choosePen(0);autoRun();cache();
+  if(p.bad)say('已跳过 '+p.bad+' 个重复或倒序时间，请复核。');
+  else if(duration&&chars.some(w=>w.t!==null&&w.t>=duration))say('部分歌词时间超出录音长度，请检查版本。');
+}
+$('name').oninput=cache;
+function restore(o){
+  if(!o||o.app!=='tingju'||(o.v!==1&&o.v!==2)||typeof o.lyrics!=='string'||o.lyrics.length>30000||
+     (o.title!=null&&typeof o.title!=='string')||!Array.isArray(o.positions)||o.positions.length>12000)
+    throw Error('进度格式不正确');
+  const legacy=o.v===1&&o.vocals===undefined;
+  if(!legacy&&(!Array.isArray(o.vocals)||o.vocals.length!==o.positions.length))throw Error('唱法数量与原文不匹配');
+  let p=parse(o.lyrics),last=-1;
+  if(!p.flat.length||p.flat.length!==o.positions.length||p.plain.length>30000)throw Error('进度与原文不匹配');
+  p.flat.forEach((w,i)=>{
+    let a=o.positions[i];
+    if(!Array.isArray(a)||a.length!==3||(a[0]!==null&&(!Number.isFinite(a[0])||a[0]<0||a[0]<=last))||!Number.isInteger(a[1])||a[1]<0||a[1]>63||typeof a[2]!=='boolean'||(a[1]&&!a[2]))throw Error('时间或标记数据无效');
+    [w.t,w.mask,w.ok]=a;if(w.t!==null)last=w.t;
+    if(!legacy)w.vocal=readVocals(o.vocals[i],w,o.v);
+  });
+  if(o.recording&&(typeof o.recording.name!=='string'||typeof o.recording.id!=='string'))throw Error('录音信息无效');
+  if((chars.length||(resumeDraft&&o!==resumeDraft))&&!confirm('打开进度将替换当前歌词、标记和本机暂存。是否继续？'))return;
+  if(audioRef&&o.recording&&identity(audioRef)!==identity(o.recording))releaseAudio();
+  pendingRef=audioRef?null:o.recording||null;
+  install(p,String(o.title||''),Number.isInteger(o.cursor)?o.cursor:0);resumeDraft=null;dirty=false;
+  if(pendingRef){$('dropTitle').textContent='重新选择原录音以继续复听';$('dropText').textContent=pendingRef.name}
+  say('已恢复进度'+(pendingRef?'，请重新选择同一份录音。':'。'));
+}
+function saveFile(blob,filename){
+  const a=make('a');a.download=filename.replace(/[\\/:*?"<>|\x00-\x1F]/g,'_');a.href=URL.createObjectURL(blob);
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+}
+const title=()=>$('name').value.trim()||'练唱歌词';
+$('saveBtn').onclick=()=>{saveFile(new Blob([JSON.stringify(project())],{type:'application/json'}),title()+'-标记进度.json');dirty=false};
+$('newBtn').onclick=()=>{if((chars.length||resumeDraft||$('paste').value)&&!confirm('新建会清除本机暂存的歌词和进度。请先保存需要的进度。继续吗？'))return;try{localStorage.removeItem(STORAGE)}catch{}dirty=false;location.reload()};
+$('loadBtn').onclick=()=>$('jsonFile').click();
+$('jsonFile').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>5e6)throw Error();restore(JSON.parse(await f.text()))}catch{say('无法打开进度，请使用本工具导出的 JSON。')}};
+try{resumeDraft=JSON.parse(localStorage.getItem(STORAGE));if(resumeDraft&&resumeDraft.app==='tingju'){
+  let d=$('restore');d.hidden=false;d.textContent='上次暂存了「'+(resumeDraft.title||'未命名歌词')+'」　';
+  d.append(btn('继续上次标记','sm',()=>{try{restore(resumeDraft)}catch{say('暂存数据异常，请打开进度文件。')}}),btn('暂时收起','flat sm',()=>d.hidden=true));
+}}catch{}
+function validate(p){if(!p.flat.length){say('请先输入要标记的歌词。');return false}if(p.flat.length>12000||p.plain.length>30000){say('内容过长，请检查是否粘贴了多首歌。');return false}return true}
+$('paste').oninput=()=>{$('count').textContent=$('paste').value.trim().split(/\n/).filter(s=>s.trim()).length+' 行 · 录音和歌词仅在本机处理'};
+$('start').onclick=()=>{let p=parse($('paste').value.normalize('NFC'));if(!validate(p))return;
+  if(resumeDraft&&!confirm('开始新歌词将替换之前的本机暂存。是否继续？'))return;
+  install(p,$('name0').value.trim()||p.name);resumeDraft=null;
+};
+$('editBtn').onclick=()=>{$('changed').value=raw;$('edit').showModal()};
+$('apply').onclick=()=>{
+  let p=parse($('changed').value.normalize('NFC'));if(!validate(p))return;
+  if(p.flat.map(w=>w.c).join('')===chars.map(w=>w.c).join('')){
+    if(p.hasTime&&!confirm('使用新导入的时间覆盖原时间，并保留逐字标记？'))return;
+    p.flat.forEach((w,i)=>{w.mask=chars[i].mask;w.ok=chars[i].ok;w.vocal=chars[i].vocal;if(!p.hasTime)w.t=chars[i].t});
+  }else if(!confirm('演唱文字发生变化，继续会清空旧标记和旧时间，无法撤销。确定继续？'))return;
+  $('edit').close();install(p,$('name').value,sel);
+};
+$('openText').onclick=$('replaceText').onclick=()=>$('textFile').click();
+$('textFile').onchange=async e=>{
+  let f=e.target.files[0];e.target.value='';if(!f)return;
+  try{if(f.size>1e6)return say('歌词文件过大，请检查文件类型。');
+    let bytes=await f.arrayBuffer(),a=new Uint8Array(bytes),t;
+    try{t=new TextDecoder(a[0]===255&&a[1]===254?'utf-16le':a[0]===254&&a[1]===255?'utf-16be':'utf-8',{fatal:true}).decode(bytes)}catch{t=new TextDecoder('gb18030').decode(bytes)}
+    let el=$('edit').open?$('changed'):$('paste');el.value=t;el.dispatchEvent(new Event('input'));
+    if(el===$('paste')&&!$('name0').value)$('name0').value=parse(t).name||f.name.replace(/\.[^.]+$/,'');
+  }catch{say('读取失败，请将歌词以纯文本粘贴。')}
+};
+
+// 歌词、时间和核听状态相互独立。音频分析不会修改 mask 或 ok。
+const pens=[];
+for(let i=0;i<=7;i++){
+  let b=btn('','',()=>choosePen(i));
+  if(!i)b.textContent='选字';
+  else if(i===7)b.textContent='擦除';
+  else{
+    if(i<4)b.append(make('span','swatch '+['red','yellow','green'][i-1],LABELS[i-1]));
+    else b.append(make('b','sym',SIGNS[i-4]),document.createTextNode(LABELS[i-1]));
+    b.append(make('kbd','',String(i)));
+  }
+  pens.push(b);$('pens').append(b);
+}
+function choosePen(i){
+  if(i&&extendNext){extendNext=false;syncPalette();paletteHint()}
+  pen=i;pens.forEach((e,j)=>e.setAttribute('aria-pressed',String(i===j)));
+  $('toolhint').textContent=i===0?'点字后选声乐符号，或用上方画笔连涂。':i===7?'点字清除唱法标记，保留时间。':'听准后点字标记，再点取消。Shift 点末字可连涂。';
+}
+const colors=m=>COLORS.filter((s,k)=>m&(1<<k));
+// 保持旧笔的底色，另将已确认的提示区分为字上、字后和字下三处。
+const OLD_SIGNS = [
+  {id:'sigh', print:'↓',label:'下叹',color:'#514373',bit:8},
+  {id:'break',print:'/',label:'声断气不断',color:'#514373',bit:32}
+];
+function markLanes(w){
+  const above=[],tail=[],below=[];
+  if(w.mask&8)tail.push(OLD_SIGNS[0]);
+  for(const d of vocalMarks(w)){
+    if(d.id==='breath'||d.id==='pause')tail.push(d);
+    else if(d.id==='vibrato'||d.id==='short'||d.id==='hold'||(d.group==='power'&&d.id!=='accent'))below.push(d);
+    else above.push(d);
+  }
+  if(w.mask&32)tail.push(OLD_SIGNS[1]);
+  return {above,tail,below};
+}
+function makeFermata(){
+  const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 24 18');
+  svg.setAttribute('class','fermata');
+  svg.setAttribute('aria-hidden','true');
+  const p=document.createElementNS(ns,'path');
+  p.setAttribute('fill','currentColor');
+  p.setAttribute('d','M1 15C1 0 23 0 23 15L21.7 15C20 4.7 4 4.7 2.3 15ZM14.35 13a2.35 2.35 0 1 1-4.7 0a2.35 2.35 0 1 1 4.7 0');
+  svg.append(p);return svg;
+}
+function symbolNode(d){
+  let s=make('span','vocalInk');s.style.color=d.color;
+  s.dataset.ink=d.id;
+  if(d.id==='fermata')s.append(makeFermata());
+  else s.textContent=d.print;
+  return s;
+}
+function renderMarks(e,w){
+  // 未改变标记时只更新原有的时间、候选和核听状态。
+  if(e.lastMask===w.mask&&e.lastVocal===w.vocal)return;
+  e.lastMask=w.mask;e.lastVocal=w.vocal;
+  while(e.childElementCount>1)e.lastElementChild.remove();
+  const {above,tail,below}=markLanes(w);
+  e.classList.toggle('layered',!!(above.length||below.length));
+  for(const [lane,list] of [['above',above],['below',below],['tail',tail]]){
+    if(!list.length)continue;
+    const row=make('span','inkLane '+lane);
+    row.append(...list.map(symbolNode));e.append(row);
+  }
+}
+function paintChar(w){
+  const e=w.el;if(!e)return;
+  const g=guess(w),cs=colors(w.mask||g?.mask||0);
+  e.classList.toggle('proposed',!!g?.mask);
+  e.firstChild.style.background=cs.length?'linear-gradient(177deg,transparent 6%,'+cs.map((co,k)=>co+' '+(6+87*k/cs.length)+'% '+(6+87*(k+1)/cs.length)+'%').join(',')+',transparent 94%)':'';
+  renderMarks(e,w);
+  e.classList.toggle('checked',w.ok);
+  if(w.t!==null)e.dataset.time=fmt(w.t);else delete e.dataset.time;
+  const names=LABELS.filter((s,k)=>(w.mask&(1<<k))&&k!==0&&k!==4);
+  e.title=[w.c,g?.reason||'',w.t===null?'':fmt(w.t),...names,...vocalMarks(w).map(d=>d.symbol+' '+d.label),w.ok&&!hasInk(w)?'已核听':''].filter(Boolean).join(' · ');
+  e.setAttribute('aria-label',e.title);
+}
+function activateChar(w,extend){
+  const expand=extend||extendNext;
+  extendNext=false;
+  select(w.id,expand,false);
+  if(pen)mark(pen);else if(!expand)listenGuess(w);
+}
+function showSelection(){
+  syncPalette();
+  const target=$('onWord'), list=range();
+  target.replaceChildren();
+  if(!list.length)return;
+  const marks=VOCALS.filter(d=>list.some(w=>vocalOn(w,d.id)));
+  target.hidden=!marks.length;
+  if(!marks.length)return;
+  target.append(make('span','sub',list.length>1?'选区标记':'本字标记'));
+  for(const d of marks){
+    const mixed=list.some(w=>!vocalOn(w,d.id));
+    let b=btn('', 'wordPill',()=>{choosePen(0);toggleVocal(d.id)});
+    b.style.color=d.color;
+    b.title=mixed?'补齐选区内的'+d.label:'取消'+d.label;
+    b.setAttribute('aria-label',b.title);
+    b.append(symbolNode(d),document.createTextNode(d.label),make('span','pillAction',mixed?'+':'×'));
+    target.append(b);
+  }
+}
+function movePalette(){
+  const panel=$('vocalPalette');
+  if(matchMedia('(max-width: 820px)').matches)$('lyrics').before(panel);
+  else $('guide').before(panel);
+}
+function initEditorUI(){
+  document.body.classList.add('editing');
+  extendNext=false;
+  $('vocalPalette').hidden=false;
+  movePalette();
+}
+window.addEventListener('resize',()=>{
+  if(!chars.length)return;
+  const mobile=matchMedia('(max-width: 820px)').matches;
+  if(mobile!==($('vocalPalette').parentElement===$('editor')))movePalette();
+});
+
+
+function firstTime(row){for(let i=row.first;i<row.end;i++)if(chars[i].t!==null)return chars[i].t;return null}
+function paintLine(i){
+  let r=rows[i],t=firstTime(r);
+  r.el.firstChild.textContent=t===null?String(i+1).padStart(2,'0'):fmt(t,1);
+  r.el.firstChild.title=t===null?'选择本句':'复听本句 '+fmt(t);
+}
+function drawLyrics(){
+  let root=$('lyrics');root.replaceChildren();
+  rows.forEach((r,i)=>{
+    let div=r.el=make('div','line'+(r.br?' break':''));
+    let play=btn('','lineplay',()=>{if(r.first>=r.end)return;select(r.first);if(firstTime(r)!==null)hear(r.first,r.end-1);else say('本句还没有时间。播放时按 J 记录句首。')});
+    let box=make('div','words');div.append(play,box);paintLine(i);
+    for(let w of r.words){
+      if(!w.markable){box.append(make('span','punct',/\s/.test(w.c)?'\u00a0':w.c));continue}
+      let e=w.el=make('span','char');e.append(make('b','',w.c));paintChar(w);
+      e.onclick=ev=>activateChar(w,ev.shiftKey);
+      box.append(e);
+    }
+    root.append(div);
+  });
+  live=follow=-1;select(sel);sync();
+}
+function range(){return chars.slice(Math.min(sel,anchor),Math.max(sel,anchor)+1)}
+function select(i,extend=false,scroll=true){
+  if(!chars.length)return;
+  sel=clamp(i,0,chars.length-1);if(!extend)anchor=sel;
+  $('lyrics').querySelectorAll('.sel,.focus').forEach(e=>e.classList.remove('sel','focus'));
+  range().forEach(w=>w.el.classList.add('sel'));let w=chars[sel];rows[w.line].el.classList.add('focus');
+  if(scroll){
+    let a=w.el.getBoundingClientRect(),root=$('lyrics'),b=root.getBoundingClientRect();
+    if(a.top<b.top+3||a.bottom>b.bottom-3)root.scrollTop+=a.top-b.top-b.height*.38;
+  }
+  updateInfo();
+}
+function updateInfo(){autoInfo();
+  if(!chars.length)return;
+  let n=chars.filter(w=>w.ok).length,m=chars.filter(hasInk).length;
+  $('stats').textContent='已核听 '+n+' / '+chars.length+' 字 · 已标 '+m+' 字';
+  $('nextWord').disabled=n===chars.length;
+  const list=range(),w=chars[sel];
+  $('selected').textContent='第 '+(w.line+1)+' 行 · '+list.map(w=>w.c).join('');
+  $('stamp').textContent=w.t!==null?fmt(w.t):'未记时间';
+  $('check').disabled=list.some(hasInk);$('check').textContent=list.every(w=>w.ok&&!hasInk(w))?'取消核听':'确认无标记';
+  $('untap').disabled=!list.some(w=>w.t!==null);
+  showSelection();
+}
+function mark(i){
+  if(i===1||i===5)return toggleVocal(i===1?'head':'breath');
+  const list=range(),bit=1<<(i-1),unset=list.every(w=>w.mask&bit);
+  change(list,w=>{
+    if(i===7||i===0){w.mask=0;w.vocal=NO_VOCALS}
+    else w.mask=unset?w.mask&~bit:w.mask|bit;
+    w.ok=hasInk(w);
+  });
+}
+$('check').onclick=()=>{let a=range(),ok=!a.every(w=>w.ok);if(a.some(hasInk))return;change(a,w=>w.ok=ok)};
+$('untap').onclick=()=>change(range(),w=>w.t=null);
+function nextTime(start,dir=1){
+  for(let j=start;j>=0&&j<chars.length;j+=dir)if(chars[j].t!==null)return j;
+  return -1;
+}
+function atTime(t){
+  for(let j=chars.length-1;j>=0;j--)if(chars[j].t!==null&&chars[j].t<=t)return j;
+  return -1;
+}
+function tap(line){
+  if(!duration)return say('请先选择录音。');
+  if(!chars.length)return say('请先导入歌词。');
+  let id=line?rows[chars[sel].line].first:sel,t=+au.currentTime.toFixed(3);
+  let before=nextTime(id-1,-1),after=nextTime(id+1);
+  if(t>=duration||before>=0&&t<=chars[before].t||after>=0&&t>=chars[after].t)return say('时间必须在相邻字头之间。请先调整播放位置或清除旧时间。');
+  change([chars[id]],w=>w.t=t);
+  let next=line?rows[chars[id].line].end:id+1;
+  if(next<chars.length)select(next);else say('已记到最后'+(line?'一句':'一个字')+'。');
+  cache();
+}
+$('tapLine').onclick=()=>tap(true);$('tapChar').onclick=()=>tap(false);
+function hear(a,b){if(a===b&&listenGuess(chars[a]))return;
+  if(!duration)return say('请先选择录音。');
+  let from=nextTime(a,-1);
+  if(from<0||chars[from].line!==chars[a].line)from=nextTime(a);
+  if(from<0||from>b)return say('尚无对应时间。请在原唱中定位，用 J 记句首或 K 记字头。');
+  let to=nextTime(b+1),t=chars[from].t,end=to<0?Math.min(t+4,duration):chars[to].t;
+  if(t>=duration)return say('记录的时间超出了录音长度。');
+  if(to<0||from!==a||to!==b+1)say('边界不全，从已记时间复听'+(to<0?'，最多 4 秒。':'到下个时间点。'));
+  listen(t-.08,end+.05);
+}
+$('hear').onclick=()=>hear(Math.min(anchor,sel),Math.max(anchor,sel));
+$('nextWord').onclick=()=>{
+  for(let j=1;j<=chars.length;j++){
+    let id=(sel+j)%chars.length,w=chars[id];if(w.ok)continue;
+    choosePen(0);select(id);cache();
+    if(duration){
+      if(guess(w))listenGuess(w);else if(w.t!==null)hear(id,id);
+      else{
+        let row=rows[w.line];
+        if(firstTime(row)!==null){hear(row.first,row.end-1);say('这个字没有单独的时间，正在复听已定位的句段。')}
+        else {au.pause();say('已选中未核听的字。本句还没有时间，可按 J 记句首。')}
+      }
+    }
+    break;
+  }
+};
+document.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.altKey)return;
+  let k=e.key.toLowerCase();
+  if(e.ctrlKey||e.metaKey){
+    if(chars.length&&(k==='z'||k==='y')){e.preventDefault();undo(k==='y'||e.shiftKey)}
+    if(chars.length&&k==='s'){e.preventDefault();$('saveBtn').click()}return;
+  }
+  if(k===' '&&duration){e.preventDefault();if(!e.repeat)toggle();return}
+  if(!chars.length)return;
+  if(k==='arrowright'||k==='arrowleft'){e.preventDefault();select(sel+(k==='arrowright'?1:-1),e.shiftKey);return}
+  if(e.repeat)return;
+  if(k==='enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();$('hear').click()}
+  else if(k==='n')$('nextWord').click()
+  else if(k==='g')$('check').click()
+  else if(k==='j'||k==='k'){e.preventDefault();tap(k==='j')}
+  else if(/^[0-6]$/.test(k)){e.preventDefault();mark(+k||7)}
+  else if(k==='escape'){extendNext=false;paletteHint();choosePen(0);select(sel)}
+});
+// 原唱播放：原始音频交给浏览器播放。仅分析副本降采样。
+function stopWorker(){if(worker){worker.terminate();worker=null}}
+function releaseAudio(){
+  version++;stopWorker();au.pause();au.removeAttribute('src');au.load();
+  if(mediaUrl)URL.revokeObjectURL(mediaUrl);
+  duration=0;data=null;autoRun();audioRef=null;mediaUrl='';clip=null;loop=false;activeCue=null;drag=null;live=follow=-1;
+  $('lyrics').querySelectorAll('.cur,.now').forEach(el=>el.classList.remove('cur','now'));
+  $('pitchNote').textContent='';
+  document.body.classList.remove('hasTrack');
+  $('drop').hidden=false;$('player').hidden=true;$('guide').hidden=false;$('cuepanel').hidden=true;sync();
+}
+async function recordingId(file){
+  if(globalThis.crypto?.subtle){
+    const hash=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+    return Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
+  }
+  return file.name+'-'+file.size+'-'+file.lastModified;
+}
+let selecting=false;
+function withTimeout(value,ms){
+  let timer;
+  return Promise.race([value,new Promise((_,reject)=>{
+    timer=setTimeout(()=>reject(Error('timeout')),ms);
+  })]).finally(()=>clearTimeout(timer));
+}
+async function openAudio(file){
+  if(!file||selecting)return;
+  if(file.size>400*1024**2)return say('录音大于 400 MB，请使用较短的歌曲文件。');
+  selecting=true;$('choose').disabled=true;$('replace').disabled=true;
+  const status=$(mediaUrl?'replace':'choose'),label=status.textContent;
+  status.textContent='正在读取录音…';
+  let url='',committed=false,probe;
+  try{
+    url=URL.createObjectURL(file);
+    probe=new Audio();probe.preload='metadata';
+    await withTimeout(new Promise((resolve,reject)=>{
+      probe.onloadedmetadata=resolve;probe.onerror=reject;probe.src=url;probe.load();
+    }),12000);
+    if(!Number.isFinite(probe.duration)||probe.duration<=0)throw Error('duration');
+    let ref={id:await withTimeout(recordingId(file),30000),name:file.name,size:file.size};
+    const prior=audioRef||pendingRef;
+    if(prior&&identity(prior)!==ref.id){
+      if(chars.some(w=>w.t!==null||w.ok)&&!confirm('录音与之前使用的版本不同。继续将保留歌词，清除时间和核听标记。请先保存旧进度。是否更换？'))return;
+      for(let w of chars){w.t=null;w.mask=0;w.vocal=NO_VOCALS;w.ok=false}resetHistory();drawLyrics();
+    }
+    releaseAudio();let key=version;audioRef=ref;pendingRef=null;
+    duration=probe.duration;mediaUrl=url;committed=true;au.src=url;
+    au.preservesPitch=true;au.playbackRate=+$('rate').value;
+    let base=file.name.replace(/\.[^.]+$/,'');
+    if(!chars.length&&!$('name0').value)$('name0').value=base;
+    else if(chars.length&&!$('name').value)$('name').value=base;
+    document.body.classList.add('hasTrack');
+    $('track').textContent=file.name;$('dur').textContent='/ '+fmt(duration,1);$('drop').hidden=true;$('player').hidden=false;
+    $('analysis').textContent='正在分析波形和音高…';$('prog').value=1;$('prog').hidden=false;
+    windowStart=0;viewAt(0);setClip(null);setLoop(false);cache();
+    if(chars.some(w=>w.t!==null&&w.t>=duration))say('部分歌词时间超过录音长度，请检查是否同一版本。');
+    analyseFile(file,key);
+  }catch(e){say(e?.message==='timeout'?'读取录音超时，请重新选择本地文件，或在系统浏览器中重试。':'无法打开这份录音，请选择本地 WAV 或 MP3 文件。')}
+  finally{
+    selecting=false;$('choose').disabled=false;$('replace').disabled=false;status.textContent=label;
+    if(!committed&&url)URL.revokeObjectURL(url);
+    if(probe){probe.onloadedmetadata=probe.onerror=null;probe.removeAttribute('src');probe.load()}
+  }
+}
+async function analyseFile(file,key){
+  function fail(){if(key!==version)return;stopWorker();$('analysis').textContent='分析未完成，仍可手动复听和标记';$('prog').hidden=true}
+  try{
+    if(duration>2400)return fail();
+    const ctx=new OfflineAudioContext(1,1,8000),b=await withTimeout(file.arrayBuffer().then(buf=>ctx.decodeAudioData(buf)),45000);
+    if(key!==version)return;
+    if(b.sampleRate!==8000||b.length>2400*8000||!b.numberOfChannels)return fail();
+    const samples=new Float32Array(b.length);
+    for(let c=0;c<b.numberOfChannels;c++){let ch=b.getChannelData(c);for(let i=0;i<ch.length;i++)samples[i]+=ch[i]/b.numberOfChannels}
+    const input={samples,rate:b.sampleRate};
+    function finish(result){
+      if(key!==version)return;
+      data=result;stopWorker();$('prog').hidden=true;
+      $('analysis').textContent=data.voiced?'分析完成 · 紫线为估计音高，浅色为音量':'未测到稳定音高，可手动复听';
+      $('guide').hidden=true;$('cuepanel').hidden=false;cueType='all';renderCues();autoRun();sync();
+    }
+    let path,timer,closed=false;
+    function close(){
+      closed=true;clearTimeout(timer);
+      if(path)URL.revokeObjectURL(path);
+      if(key===version)stopWorker();
+    }
+    function fallback(){
+      if(closed)return;
+      close();
+      if(key!==version)return;
+        if(!samples.length||samples.length>8000*600){
+          fail();$('analysis').textContent='兼容模式最多分析 10 分钟。可手动标记或换用较短的录音。';return;
+        }
+      $('analysis').textContent='正在兼容模式下分析，可先手动标记…';
+      const job=analyseWorker(input),deadline=performance.now()+60000;
+      function step(){
+        if(key!==version)return;
+        const start=performance.now();
+        if(start>=deadline)return fail();
+        try{
+          for(let i=0;i<32;i++){
+            const {value,done}=job.next();
+            if(done)return finish(value);
+            $('prog').value=value;
+            if(performance.now()-start>=7)break;
+          }
+          setTimeout(step,0);
+        }catch{fail()}
+      }
+      setTimeout(step,0);
+    }
+    try{
+      path=URL.createObjectURL(new Blob([analyseWorker.toString(),'\nself.onmessage=',runAnalysisJob.toString()],{type:'text/javascript'}));
+      worker=new Worker(path);
+      worker.onerror=worker.onmessageerror=fallback;
+      worker.onmessage=({data:result})=>{
+        if(closed||key!==version)return;
+        if(result.progress){
+          clearTimeout(timer);timer=setTimeout(fallback,15000);
+          $('prog').value=result.progress;return;
+        }
+        close();finish(result);
+      };
+      timer=setTimeout(fallback,5000);
+      // Keep a local copy until the worker succeeds so startup errors are recoverable.
+      worker.postMessage(input,samples.length>8000*600?[samples.buffer]:[]);
+    }catch{fallback()}
+  }catch{fail()}
+}
+$('drop').onclick=$('replace').onclick=()=>$('audioFile').click();
+$('drop').onkeydown=e=>{if(e.target===$('drop')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('audioFile').click()}};
+$('audioFile').onchange=e=>{let f=e.target.files[0];e.target.value='';openAudio(f)};
+for(let type of ['dragover','dragleave','drop'])$('deck').addEventListener(type,e=>{
+  e.preventDefault();$('drop').classList.toggle('over',type==='dragover');if(type==='drop')openAudio(e.dataTransfer.files[0])
+});
+const cueNames={all:'全部',rise:'上行',fall:'下行',gap:'停顿',high:'高音区'};
+function renderCues(){
+  let tabs=$('tabs'),box=$('cuetable');tabs.replaceChildren();box.replaceChildren();
+  for(let [k,v] of Object.entries(cueNames)){
+    let b=btn(v,'',()=>{cueType=k;renderCues()});b.setAttribute('aria-pressed',String(k===cueType));tabs.append(b);
+  }
+  filtered=data.cues.filter(q=>cueType==='all'||q.kind===cueType);
+  $('cuecount').textContent=filtered.length+' 处';
+  for(let id of ['prev','next','near'])$(id).disabled=!filtered.length;
+  if(!filtered.length){let el=make('div','','没有找到符合条件的片段，可拖选波形自行复听。');el.id='cueempty';box.append(el);return}
+  filtered.forEach(q=>{
+    let b=btn('','cue '+q.kind+(activeCue===q?' on':''),()=>audition(q));
+    b.append(make('span','mono',fmt(q.start)),make('span','kind',cueNames[q.kind]),make('span','sub',q.value+(q.kind==='gap'?' 毫秒':q.kind==='high'?' Hz':' 半音')),make('span','sym','▷'));
+    box.append(b);
+  });
+  box.scrollTop=0;
+}
+function audition(q){
+  if(!q)return;
+  activeCue=q;let i=filtered.indexOf(q),box=$('cuetable');
+  box.querySelectorAll('.on').forEach(el=>el.classList.remove('on'));
+  let e=box.children[i];if(e){e.classList.add('on');let a=e.getBoundingClientRect(),b=box.getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom)box.scrollTop+=a.top-b.top-b.height/3}
+  let id=atTime(q.start);if(id>=0&&q.start-chars[id].t<12)select(id);
+  listen(q.start-.68,q.end+.7);
+}
+function nearest(){let best=0;for(let i=1;i<filtered.length;i++)if(Math.abs(filtered[i].start-au.currentTime)<Math.abs(filtered[best].start-au.currentTime))best=i;return best}
+$('near').onclick=()=>audition(filtered[nearest()]);
+for(let [id,step] of [['prev',-1],['next',1]])$(id).onclick=()=>{
+  let i=filtered.indexOf(activeCue);audition(filtered[i<0?nearest():(i+step+filtered.length)%filtered.length]);
+};
+
+function setClip(c){
+  clip=c;$('clearClip').hidden=!c;$('clip').textContent=c?fmt(c[0])+' – '+fmt(c[1]):'';
+  drawWave();
+}
+function setLoop(v){loop=v;$('loop').setAttribute('aria-pressed',String(v));$('loop').textContent=v?'循环中':'循环'}
+function viewAt(t){
+  windowSize=Math.min(duration,+$('zoom').value||duration);
+  windowStart=clamp(t-.34*windowSize,0,duration-windowSize);drawWave();
+}
+function seek(t,drop=true){
+  if(!duration)return;
+  if(drop)setClip(null);
+  au.currentTime=clamp(t,0,duration);viewAt(au.currentTime);sync();
+}
+function playAudio(){au.playbackRate=+$('rate').value;au.play().catch(e=>{if(e.name!=='AbortError')say('播放失败，请重新选择音频。')})}
+function toggle(){
+  if(!duration)return;
+  if(!au.paused){au.pause();return}
+  if(clip&&(au.currentTime>=clip[1]-.018||au.currentTime<clip[0]-.01))seek(clip[0],false);
+  else if(au.ended)seek(0);
+  playAudio();
+}
+function listen(a,b){
+  a=clamp(a,0,duration);b=clamp(b,0,duration);if(b<=a)return;
+  setClip([a,b]);seek(a,false);playAudio();
+}
+$('play').onclick=toggle;$('loop').onclick=()=>{setLoop(!loop);if(loop&&!clip)say('正在循环全曲。拖选波形可循环一段。')};
+$('clearClip').onclick=()=>{setClip(null);setLoop(false)};
+$('rate').onchange=()=>{au.playbackRate=+$('rate').value;$('rate').blur()};
+$('zoom').onchange=()=>{viewAt(au.currentTime);$('zoom').blur()};
+$('back').onclick=()=>seek(au.currentTime-.5);$('forward').onclick=()=>seek(au.currentTime+.5);
+function sync(){
+  if(!duration)return;
+  let t=au.currentTime;
+  const playing=chars.length?guess(chars[sel]):null;
+  if(playing?.mask&&!playing.played&&!au.paused&&!au.seeking&&t>=playing.start&&t<=playing.end){
+    playing.played=true;
+    autoInfo();
+  }
+  $('clock').textContent=fmt(t);
+  if(data){
+    let hz=data.pitch[Math.round(t*50)];
+    $('pitchNote').textContent=hz?'估计音高 '+Math.round(hz)+' Hz':'估计音高 — Hz';
+  }
+  if(!drag&&(t<windowStart||t>windowStart+windowSize-.015))viewAt(t);
+  const a=atTime(t);
+  if(live!==a){
+    $('lyrics').querySelectorAll('.cur,.now').forEach(el=>el.classList.remove('cur','now'));
+    live=a;
+    if(a>=0){
+      let w=chars[a];w.el.classList.add('cur');let r=rows[w.line];r.el.classList.add('now');
+      if(!au.paused&&follow!==w.line&&pen===0&&w.t===firstTime(r)){
+        let box=$('lyrics'),b=box.getBoundingClientRect(),rect=r.el.getBoundingClientRect();
+        if(rect.bottom>b.bottom||rect.top<b.top)box.scrollTop+=rect.top-b.top-b.height*.3;
+        follow=w.line;
+      }
+    }
+  }
+  drawWave();
+}
+let frame=0;
+function guard(){
+  if(au.paused||!duration)return;
+  if(clip&&au.currentTime>=clip[1]-.009&&!au.seeking){
+    if(loop){au.currentTime=clip[0];viewAt(clip[0])}
+    else{au.pause();au.currentTime=clip[1];sync()}
+  }
+}
+function tick(){guard();if(!au.paused&&duration){sync();frame=requestAnimationFrame(tick)}}
+au.onplay=()=>{$('play').textContent='Ⅱ';cancelAnimationFrame(frame);tick()};
+au.onpause=()=>{$('play').textContent='▶';cancelAnimationFrame(frame);sync()};
+au.onseeked=sync;au.ontimeupdate=guard;au.onended=()=>{if(loop&&duration){seek(clip?clip[0]:0,false);playAudio()}};
+function canvasCtx(el){
+  let d=Math.min(2,window.devicePixelRatio||1),w=el.clientWidth,h=el.clientHeight;
+  if(el.width!==Math.round(w*d)||el.height!==Math.round(h*d)){el.width=Math.round(w*d);el.height=Math.round(h*d)}
+  let c=el.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w,h}
+}
+function drawWave(){
+  if(!duration||$('player').hidden||windowSize<=0)return;
+  for(let el of [wave,overview]){
+    let big=el===wave,{c,w,h}=canvasCtx(el),s=big?windowStart:0,len=big?windowSize:duration;
+    let px=t=>(t-s)*w/len;
+    c.fillStyle=big?'#f6f5fb':'#f0eff6';c.fillRect(0,0,w,h);
+    if(!big){c.fillStyle='#d6ccfb';c.fillRect(px(windowStart),0,windowSize*w/duration,h)}
+    if(clip){c.fillStyle='#e6dfff';c.fillRect(px(clip[0]),0,px(clip[1])-px(clip[0]),h)}
+    if(big){
+      let step=[.1,.2,.5,1,2,5,10,15,30,60,120,300,600].find(x=>x*w/len>78)||600;
+      c.font='11px Consolas,monospace';
+      for(let t=Math.ceil(s/step)*step;t<s+len;t+=step){
+        let x=px(t);c.fillStyle='#e5e3ee';c.fillRect(x,0,1,h);c.fillStyle='#817e92';c.fillText(fmt(t,step<1?1:0),x+4,13)
+      }
+    }
+    if(data){
+      let mult=(big?h-23:h-2)*.49/(data.mx||1),mid=big?h*.56:h/2;
+      c.fillStyle=big?'#bbb5d5':'#b1abcc';
+      for(let x=0;x<w;x++){
+        let a=Math.floor((s+x*len/w)*100),b=Math.min(data.peak.length,Math.ceil((s+(x+1)*len/w)*100)),v=0;
+        for(let j=a;j<b;j++)if(data.peak[j]>v)v=data.peak[j];
+        let amp=Math.max(.6,Math.sqrt(v/(data.mx||1))*(data.mx||1)*mult);
+        c.fillRect(x,mid-amp,1,amp*2);
+      }
+      if(big){
+        c.beginPath();c.lineWidth=1.8;c.strokeStyle='#7653cc';let prev=0;
+        for(let j=Math.floor(s*50);j<=Math.ceil((s+len)*50)&&j<data.pitch.length;j++){
+          let f=data.pitch[j];if(!f){prev=0;continue}
+          let y=clamp(h-7-Math.log(f/data.lo)/Math.log(data.hi/data.lo)*(h-28),18,h-6),x=px(j/50);
+          if(!prev||Math.abs(Math.log(f/prev))>.16)c.moveTo(x,y);else c.lineTo(x,y);prev=f;
+        }c.stroke();
+      }
+    }
+    if(big&&clip){c.fillStyle='#8360d5';for(let t of clip)c.fillRect(px(t),0,1.5,h)}
+    if(big&&chars.length){
+      c.fillStyle='#388478';
+      for(let ch of chars){
+        if(ch.t===null||ch.t<s)continue;if(ch.t>s+len)break;
+        let x=px(ch.t);c.fillRect(x,h-9,1,9);
+        if(len<=12){c.font='12px "Microsoft YaHei",sans-serif';c.fillText(ch.c,x+2,h-2)}
+      }
+    }
+    let pos=clamp(px(au.currentTime),0,w-2);c.fillStyle='#e34a69';c.fillRect(pos,0,1.8,h);
+    if(big){c.beginPath();c.moveTo(pos-5,0);c.lineTo(pos+5,0);c.lineTo(pos,6);c.fill()}
+  }
+}
+function pointerTime(el,e){let r=el.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width,0,1);return el===wave?windowStart+x*windowSize:x*duration}
+wave.onpointerdown=e=>{if(!duration)return;let t=pointerTime(wave,e);drag={t,playing:!au.paused};au.pause();wave.setPointerCapture(e.pointerId)};
+wave.onpointermove=e=>{if(!drag)return;let t=pointerTime(wave,e);if(Math.abs(t-drag.t)>.06)setClip([Math.min(t,drag.t),Math.max(t,drag.t)])};
+wave.onpointerup=e=>{
+  if(!drag)return;let t=pointerTime(wave,e),a=drag.t,resume=drag.playing;drag=null;
+  if(Math.abs(t-a)<.07){seek(t);if(resume)playAudio()}
+  else listen(Math.min(t,a),Math.max(t,a));
+};
+wave.onpointercancel=()=>drag=null;
+overview.onpointerdown=e=>seek(pointerTime(overview,e));
+window.addEventListener('resize',drawWave);
+
+// 单页排版。测量每个字及其后置符号，按阅读次序均衡分栏。
+const paper=$('paper'),g=paper.getContext('2d',{alpha:false,willReadFrequently:true});
+const PW=595.276,PH=841.89,margin=34,gutter=24,areaTop=83,areaEnd=765;
+const face='"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","SimHei",sans-serif';
+function font(size,bold=false){g.font=(bold?'bold ':'')+size+'px '+face}
+function textWidth(s,size,bold=false){font(size,bold);return g.measureText(s).width}
+function pack(lines,n){
+  if(lines.length<n)return null;
+  const weight=(l)=>1+l.extra+(l.br?.42:0);
+  let total=lines.reduce((v,l)=>v+weight(l),0);
+  let bins=[],a=0;
+  for(let k=n;k>0;k--){
+    let best=Infinity,b=a,count=0;
+    for(let j=a;j<=lines.length-k;j++){
+      count+=weight(lines[j]);
+      let cost=Math.abs(count-total/k);
+      if(lines[j+1]?.br)cost-=.32;
+      if(lines[j+1]?.cont)cost+=.55;
+      if(k===1||cost<best){b=j;best=cost}
+      if(k!==1&&count>total/k+2)break;
+    }
+    const group=lines.slice(a,b+1),sw=group.reduce((z,l)=>z+weight(l),0);
+    bins.push({group,units:sw-(group[0].br?.42:0)});total-=sw;a=b+1;
+  }
+  return bins;
+}
+function layoutFor(n){
+  const span=(PW-margin*2-(n-1)*gutter)/n;
+  const widths=new Map();
+  const prepared=rows.map(r=>({br:r.br,arr:r.words.map(w=>measureToken(w,widths))}));
+  const widest=prepared.reduce((m,r)=>r.arr.reduce((n,t)=>Math.max(n,t.len),m),0);
+  let best=null;
+  for(let ix=92;ix>=16;ix--){
+    let size=ix/4,lines=[],wraps=0;if(widest*size>span)continue;
+    for(let r of prepared){
+      const max=span/size;
+      let start=0;
+      while(start<r.arr.length){
+        let j=start,len=0,split=-1;
+        while(j<r.arr.length&&len+r.arr[j].len<=max){
+          const token=r.arr[j];len+=token.len;j++;
+          if(/[\s，。；、？！,.!？]/u.test(token.w.c)&&len>max*.5)split=j;
+        }
+        if(j===start){lines=[];break}
+        if(j<r.arr.length){
+          if(split>start)j=split;
+          else if(j-start>1&&/[，。！？、；,.?!：”）》]/u.test(r.arr[j].w.c))j--;
+          if(r.arr.length-j===1&&j-start>2)j--;
+        }
+        const arr=r.arr.slice(start,j);
+        const over=arr.some(t=>t.high>0)?.48:0, under=arr.some(t=>t.low>0)?.48:0;
+        lines.push({arr,over,under,extra:over+under,width:arr.reduce((v,a)=>v+a.len,0)*size,br:start===0&&r.br,cont:start>0});
+        if(start>0)wraps++;
+        start=j;
+      }
+    }
+    let bins=pack(lines,n);if(!bins)continue;
+    let height=Math.max(...bins.map(b=>b.units));
+    if(height*size*1.56>usable)continue;
+    let step=Math.min(size*2.35,usable/height);
+    const score=size*(1-.58*wraps/lines.length)-(n-1)*.43+Math.min(.4,(step/size-1.56)*1.6);
+    if(!best||score>best.score)best={size,bins,span,step,n,score,height,wraps};
+    if(!wraps||size<best.score-.75)break;
+  }
+  return best;
+}
+function marker(x,y,width,height,co){
+  g.fillStyle=co;g.beginPath();g.moveTo(x+.025*width,y+height*.055);g.lineTo(x+width,y);g.lineTo(x+width*.986,y+height*.945);g.lineTo(x,y+height);g.closePath();g.fill();
+}
+function rule(x,y,w,h,color='#d5d2dd'){g.fillStyle=color;g.fillRect(x,y,w,h)}
+// 以正文字号为单位测量。字上、字后与字下分别计宽，整字换行。
+let usable=areaEnd-areaTop;
+const inkMeasure=new Map();
+function inkWidth(d){
+  if(!inkMeasure.has(d.id)){
+    inkMeasure.set(d.id,d.id==='fermata'?.84:textWidth(d.print,60,true)/100);
+  }
+  return inkMeasure.get(d.id);
+}
+function laneWidth(list){
+  return list.reduce((v,d,i)=>v+inkWidth(d)+(i?.13:0),0);
+}
+function drawPrintInk(d,x,y,em){
+  const width=inkWidth(d)*em;
+  g.fillStyle=d.color;
+  if(d.id==='fermata'){
+    g.save();g.translate(x,y);g.scale(width/24,width/24);
+    g.lineWidth=2.5;g.strokeStyle=d.color;
+    g.beginPath();g.arc(12,5,10,Math.PI,2*Math.PI);g.stroke();
+    g.beginPath();g.arc(12,4,2.4,0,Math.PI*2);g.fill();g.restore();
+  }else{
+    font(.60*em,true);g.fillText(d.print,x,y,width);
+  }
+}
+function drawLane(items,x,y,em){
+  items.forEach(d=>{
+    drawPrintInk(d,x,y,em);
+    x+=(inkWidth(d)+.13)*em;
+  });
+}
+function measureToken(w,widths){
+  if(!widths.has(w.c))widths.set(w.c,textWidth(w.c,100)/100);
+  const base=widths.get(w.c), {above,tail,below}=markLanes(w);
+  const high=laneWidth(above),low=laneWidth(below),body=Math.max(high,base,low);
+  const len=body+.095+(tail.length?laneWidth(tail)+.1:0);
+  return {w,base,len,high,low,body,above,tail,below};
+}
+function paintToken(token,x,y,size){
+  const {w,base,body,high,low,above,tail,below}=token;
+  const cs=colors(inkFor(w)),w0=base*size,left=x+(body-base)*size/2;
+  cs.forEach((co,j)=>marker(left-size*.02,y-size*.49+size*j/cs.length,w0+size*.05,size/cs.length,co));
+  font(size);g.fillStyle='#1b1a23';g.fillText(w.c,left,y,w0+.2);
+  drawLane(above,x+(body-high)*size/2,y-size*.90,size);
+  drawLane(below,x+(body-low)*size/2,y+size*.9,size);
+  drawLane(tail,x+(body+.08)*size,y,size);
+}
+function arrangeLegend(){
+  const used=new Set();
+  let mask=0;
+  for(const w of chars){
+    mask|=inkFor(w);
+    for(const d of vocalMarks(w))used.add(d.id);
+  }
+  const parts=[];
+  // 空白练唱页仍保留基础图例。
+  if(!mask&&!used.size){mask=63;used.add('head');used.add('breath')}
+  for(let i=1;i<=2;i++)if(mask&(1<<i))parts.push({label:LABELS[i],bg:COLORS[i]});
+  for(const d of OLD_SIGNS)if(mask&d.bit)parts.push({label:d.label,d});
+  for(const d of VOCALS)if(used.has(d.id))parts.push({label:d.id==='head'?'头声 / 假声':d.label,d,bg:d.id==='head'?COLORS[0]:null});
+  const fs=parts.length>18?8.6:parts.length>9?9.5:10.4;
+  const rows=[{items:[],width:0}],space=fs*1.35;
+  for(const p of parts){
+    p.sw=p.d?inkWidth(p.d)*fs*1.93+fs*.35:0;
+    p.width=p.sw+textWidth(p.label,fs)+(p.bg?6:0);
+    let row=rows[rows.length-1];
+    if(row.width+p.width+space>PW-2*margin){row={items:[],width:0};rows.push(row)}
+    if(row.items.length)row.width+=space;
+    row.items.push(p);row.width+=p.width;
+  }
+  const height=fs*1.94;
+  const top=PH-margin-6-(rows.length-1)*height;
+  usable=top-35-areaTop;
+  return {rows,fs,space,top,height};
+}
+function printLegend(legend){
+  const {rows,fs,space,top,height}=legend;
+  rule(margin,top-19,PW-2*margin,.7);
+  rows.forEach((row,i)=>{
+    let x=(PW-row.width)/2,y=top+height*i;
+    for(const p of row.items){
+      if(p.d)drawPrintInk(p.d,x,y,fs*1.93);
+      if(p.bg)marker(x+p.sw,y-fs*.59,p.width-p.sw,fs*1.22,p.bg);
+      font(fs);g.fillStyle='#20202a';g.fillText(p.label,x+p.sw+(p.bg?3:0),y);
+      x+=p.width+space;
+    }
+  });
+}
+
+
+let currentLayout=null;
+const manualPdf=make('a','','若下载未启动，点此打开 PDF');
+manualPdf.id='manualPdf';manualPdf.hidden=true;manualPdf.target='_blank';manualPdf.rel='noopener';
+$('download').after(manualPdf);
+let pdfRevision=0;
+function clearLink(){
+  pdfRevision++;
+  if(manualPdf.hasAttribute('href'))URL.revokeObjectURL(manualPdf.href);
+  manualPdf.removeAttribute('href');manualPdf.hidden=true;
+}
+$('preview').addEventListener('close',clearLink);
+function preview(){
+  clearLink();
+  paper.width=innerWidth<=740?1654:2480;paper.height=innerWidth<=740?2339:3508;
+  g.setTransform(paper.width/PW,0,0,paper.height/PH,0,0);
+  g.fillStyle='white';g.fillRect(0,0,PW,PH);g.textBaseline='middle';g.textAlign='left';
+  const legend=arrangeLegend();
+  let pick=+$('cols').value,opts=(pick?[pick]:[1,2,3]).map(layoutFor).filter(Boolean).sort((a,b)=>b.score-a.score);
+  const form=currentLayout=opts[0];
+  $('download').disabled=!form;paper.style.visibility=form?'visible':'hidden';
+  if(!form){$('layout').textContent='当前栏数无法排下全部内容。';$('warning').hidden=false;$('warning').textContent='请使用自动分栏或调整歌词，避免截字。';return}
+  let {size,step,n,bins,span,height}=form;
+  let top=areaTop+Math.min(86,(usable-height*step)*.38);
+  let song=title()+($("draft").checked?" · 自动候选待核稿":""),ts=25;
+  while(ts>12&&textWidth(song,ts,true)>PW-2*margin)ts-=.5;
+  g.fillStyle='#252332';font(ts,true);g.textAlign='center';g.fillText(song,PW/2,45,PW-2*margin);
+  g.textAlign='left';rule(margin,69,PW-2*margin,.7);rule(PW/2-15,68.2,30,2.05,'#7056a2');
+  let painted=0;
+  bins.forEach((b,k)=>{
+    const left=margin+k*(span+gutter),maxWidth=Math.max(...b.group.map(l=>l.width));
+    if(k)rule(left-gutter/2,areaTop+4,.48,Math.min(usable-3,top-areaTop+step*height),'#dedde4');
+    let y=top+step*.5;
+    b.group.forEach((line,li)=>{
+      if(li&&line.br)y+=.42*step;
+      y+=step*line.over;
+      let x=left+(span-(n===1?line.width:maxWidth))*.5;
+      for(let token of line.arr){
+        paintToken(token,x,y,size);
+        x+=token.len*size;painted++;
+      }
+      y+=step*(1+line.under);
+    });
+  });
+  if(painted!==rows.reduce((v,r)=>v+r.words.length,0))throw Error('页内歌词计数有误');
+  printLegend(legend);
+  let todo=chars.filter(w=>!w.ok).length,marked=chars.filter(hasInk).length;
+  $('layout').textContent='A4 纵向 · 1 页 · '+n+' 栏\n正文 '+size+' 磅，已标 '+marked+' 字。'+(form.wraps?'共 '+form.wraps+' 处自动换行。':'');
+  let warnings=[];
+  if($('draft').checked)warnings.push('包含未核实的黄绿候选，请先核听。');else if(todo)warnings.push('还有 '+todo+' 字未核听，唱法留白。');
+  if(size<10)warnings.push('当前字号偏小，建议检查分行或减少重复的空白。');
+  if(!marked&&!$('draft').checked)warnings.push('正文尚未标记，仅图例带颜色。');
+  $('warning').hidden=!warnings.length;$('warning').textContent=warnings.join(' ');
+}
+$('exportBtn').onclick=()=>{au.pause();$('draft').checked=false;$('preview').showModal();preview()};$('cols').onchange=preview;
+// PDF 只嵌入刚刚预览的一幅 300 dpi 页面，不引用字体或音频文件。
+async function pdfBlob(canvas){
+  let width=canvas.width,height=canvas.height,bytes,filter;
+  if(innerWidth>740&&typeof CompressionStream!=='undefined'){
+    const src=g.getImageData(0,0,width,height).data,rgb=new Uint8Array(width*height*3);
+    for(let i=0,j=0;i<src.length;i+=4){rgb[j++]=src[i];rgb[j++]=src[i+1];rgb[j++]=src[i+2]}
+    let stream=new Blob([rgb]).stream().pipeThrough(new CompressionStream('deflate'));
+    bytes=new Uint8Array(await new Response(stream).arrayBuffer());filter='FlateDecode';
+  }else{
+    let jpg=await new Promise(res=>canvas.toBlob(res,'image/jpeg',.985));
+    bytes=new Uint8Array(await jpg.arrayBuffer());filter='DCTDecode';
+  }
+  const enc=new TextEncoder(),parts=[],offsets=[0];let length=0;
+  const append=item=>{let b=typeof item==='string'?enc.encode(item):item;length+=b.byteLength;parts.push(b)};
+  function obj(i,s){offsets[i]=length;append(i+' 0 obj\n'+s+'\nendobj\n')}
+  append('%PDF-1.4\n%');append(new Uint8Array([226,227,207,211,10]));
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,'<< /Type /Pages /Count 1 /Kids [3 0 R] >>');
+  obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /XObject << /PageArt 5 0 R >> >> /Contents 4 0 R >>');
+  let ops='q\n'+PW+' 0 0 '+PH+' 0 0 cm\n/PageArt Do\nQ\n';
+  obj(4,'<< /Length '+ops.length+' >>\nstream\n'+ops+'endstream');
+  offsets[5]=length;append('5 0 obj\n<< /Type /XObject /Subtype /Image /Width '+width+' /Height '+height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /'+filter+' /Length '+bytes.length+' >>\nstream\n');
+  append(bytes);append('\nendstream\nendobj\n');
+  let start=length;append('xref\n0 6\n0000000000 65535 f \n');
+  for(let i=1;i<=5;i++)append(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+  append('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');
+  return new Blob(parts,{type:'application/pdf'});
+}
+$('download').onclick=async()=>{
+  if(!currentLayout)return;
+  const el=$('download');el.disabled=true;el.textContent='正在生成…';$('cols').disabled=true;
+  const file=title()+($('draft').checked?'-自动候选待核稿.pdf':'-彩色歌词.pdf');
+  clearLink();const rev=pdfRevision;
+  try{
+    const blob=await pdfBlob(paper);
+    if(rev!==pdfRevision)return;
+    manualPdf.href=URL.createObjectURL(blob);manualPdf.hidden=false;
+    saveFile(blob,file);say('如未自动下载，可点链接打开 PDF，或长按保存图片。')
+  }
+  catch{say('生成失败，请保存进度后用新版 Chrome 或 Edge 重试。')}
+  finally{el.disabled=!currentLayout;el.textContent='下载彩色 PDF';$('cols').disabled=false}
+};
+
+
+// 所有估计区间都与用户时间轴分开，不回写到进度或正式稿。
+let guesses=[],showAuto=true;
+function guess(w){return !w.ok&&showAuto?guesses[w.id]:null}
+function inkFor(w){return w.mask||($('draft').checked&&w.markable?guess(w)?.mask:0)||0}
+function autoRun(){
+  guesses=[];
+  if(data&&chars.length){
+    let p=data.pitch,lev=data.rms,n=p.length,events=[],active=[],density=[];
+    let last=-100;
+    const dist=(a,b)=>a&&b?Math.abs(12*Math.log2(a/b)):0;
+    for(let i=0;i<n;i++){
+      density.push(active.length);
+      if(!p[i])continue;
+      active.push(i);
+      let gap=i-last,delta=dist(p[i],p[last]),boost=lev[i*2]/(.00001+(lev[i*2-5]||0));
+      let v=lev[i*2],valley=v<lev[i*2-1]&&v<=lev[i*2+1]&&v<.84*Math.min(lev[i*2-4],lev[i*2+4]);
+      let move=dist(p[i],p[i-3]);
+      if(gap>=3||delta>.85||boost>1.5||valley||move>.8)events.push({i,k:gap>=3?Math.min(6,gap/3):Math.min(3,delta+boost*.35+(valley?.8:0)+Math.min(move,2)*.25)});
+      last=i;
+    }
+    density.push(active.length);
+    let anchors=[];
+    for(let w of chars)if(w.t!==null)anchors.push([w.id,Math.round(w.t*50)]);
+    if(active.length&&anchors[0]?.[0]!==0)anchors.unshift([0,active[0]]);
+    anchors.push([chars.length,n]);
+    const slides=data.cues.filter(q=>q.kind==='rise'||q.kind==='fall');
+    for(let z=1;z<anchors.length;z++){
+      let [a,left]=anchors[z-1],[b,right]=anchors[z],m=b-a;
+      if(b===chars.length&&chars[a].t!==null&&right-left>Math.max(m*90,300))right=left+Math.max(m*45,150);
+      if(left>=n||left>=right||right>n||!m)continue;
+      let start=density[left],count=density[right]-start;
+      if(count<m*3)continue;
+      // 仅在检测到发声的帧中寻找边界，优先选择停顿、音高突变和起音。
+      let edges=[left],step=count/m,ei=0;
+      while(ei<events.length&&events[ei].i<left)ei++;
+      for(let j=1;j<m;j++){
+        const target=start+j*step,lim=step*.45;
+        let best=-Infinity,edge=null;
+        while(ei<events.length&&density[events[ei].i]<target-lim)ei++;
+        for(let k=ei;k<events.length&&density[events[k].i]<=target+lim;k++){
+          let e=events[k],score=e.k-2*Math.abs(density[e.i]-target)/step;
+          if(score>best&&e.i<right){best=score;edge=e.i}
+        }
+        edges.push(edge);
+      }
+      edges.push(right);
+      for(let j=0;j<m;j++){
+        let l=edges[j],r=edges[j+1],id=a+j;
+        if(l===null||r===null||r<=l)continue;
+        let begin=active[density[l]],end=active[density[r]-1]+1;
+        if(!Number.isFinite(end)||begin>=r||end-begin<4)continue;
+        if(end-begin>200&&chars[id+1]?.t==null)continue;
+        let run=0,stable=0,base=0,total=0,notes=[];
+        for(let i=begin;i<end;i++){
+          if(!p[i]){run=0;continue}
+          total++;notes.push(p[i]);
+          if(!run||dist(p[i],base)>.85){base=p[i];run=1}
+          else {base=base*.82+p[i]*.18;run++}
+          stable=Math.max(stable,run);
+        }
+        let slide=slides.find(q=>Math.min(q.end,end/50)-Math.max(q.start,begin/50)>=.115);
+        let mask=0,reasons=[];
+        if(stable>=11&&stable>=total*.48&&total/(end-begin)>.52){
+          mask|=2;reasons.push('稳定音段 '+stable*20+' 毫秒，可能是骨干音');
+        }
+        if(slide){mask|=4;reasons.push((slide.kind==='rise'?'上行':'下行')+slide.value+' 半音，可能有滑音')}
+        if(total>=4&&end-begin<=10&&stable>=3&&begin>7&&end+7<n){
+          let f=notes[Math.floor(notes.length/2)],x=p[begin-4],y=p[end+3];
+          if(x&&y&&dist(f,x)>1&&dist(f,y)>1&&dist(f,x)<6&&dist(f,y)<6){
+            mask|=4;reasons.push('两音之间的短音，可能是装饰音');
+          }
+        }
+        guesses[id]={mask,start:begin/50,end:end/50,reason:reasons.join('，')||'唱法依据不足，留白'};
+      }
+    }
+  }
+  for(let w of chars)paintChar(w);
+  autoInfo();
+}
+function autoInfo(){
+  if(!chars.length)return;
+  let marked=chars.filter(w=>!w.ok&&guesses[w.id]?.mask),g=guess(chars[sel]);
+  $('autoCount').textContent=!data?'导入录音后自动分析':!showAuto?'候选已隐藏':'主音 '+marked.filter(w=>guesses[w.id].mask&2).length+' 字 · 装饰音或滑音 '+marked.filter(w=>guesses[w.id].mask&4).length+' 字';
+  $('autoNote').textContent=!data?'优先使用逐字 LRC。纯文本请提供整首歌词。':!showAuto?'仅显示已核实的标记。':(g?'估计 '+fmt(g.start)+' 至 '+fmt(g.end)+' · '+g.reason+'。':'')+(chars.some(w=>w.t===null)?'缺少字头时按声音变化粗定位，位置可能偏移。':'已使用导入或手记的字头。')+'虚线为待核，点击复听。';
+  $('approve').disabled=anchor!==sel||!g?.mask||!g.played;
+  $('approve').textContent=anchor!==sel?'逐字采纳':g?.mask&&!g.played?'先点字复听':'采纳所选';
+  $('skipAuto').disabled=!marked.length||!showAuto;
+  $('draft').disabled=!marked.length||!showAuto;
+  if($('draft').disabled)$('draft').checked=false;
+  $('autoToggle').textContent=showAuto?'隐藏候选':'显示候选';
+}
+function listenGuess(w){
+  let g=guess(w);if(!g||!duration)return false;
+  listen(g.start-.16,g.end+.18);return true;
+}
+$('autoToggle').onclick=()=>{showAuto=!showAuto;for(let w of chars)paintChar(w);autoInfo()};
+$('approve').onclick=()=>{
+  const w=chars[sel],g=guess(w);
+  if(anchor!==sel||!g?.mask||!g.played)return;
+  change([w],word=>{word.mask=g.mask;word.ok=true});
+};
+$('skipAuto').onclick=()=>{for(let j=1;j<=chars.length;j++){let w=chars[(sel+j)%chars.length];if(guess(w)?.mask){choosePen(0);select(w.id);listenGuess(w);break}}};
+$('draft').onchange=preview;
+
+
+
+$('asPic').onclick=()=>{if(!currentLayout)return say('请调整分栏');$('savePic').src=paper.toDataURL('image/jpeg',.96);$('picDlg').showModal()};
+$('copyPage').onclick=async()=>{
+  if(!/^https?:$/.test(location.protocol))return say('当前是本地文件，发布为网页后才能复制网址。');
+  const url=location.origin+location.pathname;
+  try{await navigator.clipboard.writeText(url);say('已复制网页链接，粘贴到微信即可。只分享工具，不含练习内容。')}
+  catch{prompt('复制链接发送到微信，或点微信右上角菜单转发',url)}
+};
+if(/MicroMessenger/i.test(navigator.userAgent)){
+  $('dropText').textContent='选择「文件」中的 MP3 或 WAV。如果无法选取，点微信右上角菜单，用浏览器打开。';
+}
+// 建立一次，移动到窄屏布局或变更选区时复用按钮和焦点。
+let extendNext=false;
+const paletteTools=[], paletteTabs=[];
+let paletteStart, paletteEnd;
+
+function paletteHint(d){
+  const name=$('vocalAlias'), note=$('vocalTip');
+  name.style.color=d?d.color:'';
+  if(d){
+    name.textContent=d.aliases;
+    note.textContent=d.tip;
+  }else if(extendNext){
+    name.textContent='请点选最后一个字';
+    note.textContent='连选将包含首尾两字。再点「连选」可取消。';
+  }else{
+    name.textContent='点歌词选字，再点符号标记。';
+    note.textContent='再点可取消。用「连选」一次标记多个字。';
+  }
+}
+
+function showVocalGroup(key){
+  for(const {tab,grid} of paletteTabs){
+    const active=tab.dataset.group===key;
+    tab.setAttribute('aria-selected',String(active));
+    tab.tabIndex=active?0:-1;
+    grid.hidden=!active;
+  }
+  paletteHint();
+}
+
+function syncPalette(){
+  const list=range(), start=list[0], end=list[list.length-1];
+  const chosen=$('vocalSelection'), extend=$('extendSelection');
+  // 连选的首尾可以是同一个字，此时只有连选状态改变。
+  if(start!==paletteStart||end!==paletteEnd||extend.getAttribute('aria-pressed')!==String(extendNext)){
+    paletteStart=start;paletteEnd=end;
+    paletteHint();
+  }
+  if(!start)chosen.textContent='请选择歌词';
+  else if(start===end)chosen.textContent='选中「'+start.c+'」';
+  else{
+    const text=list.length>4?start.c+'…'+end.c:list.map(w=>w.c).join('');
+    chosen.textContent=text+' · '+list.length+' 字';
+  }
+  extend.disabled=!start;
+  extend.setAttribute('aria-pressed',String(extendNext));
+  for(const {button,id} of paletteTools){
+    const on=w=>vocalOn(w,id);
+    const state=!list.some(on)?'false':list.every(on)?'true':'mixed';
+    button.disabled=!start;
+    if(button.getAttribute('aria-pressed')!==state)button.setAttribute('aria-pressed',state);
+  }
+}
+
+function setupPalette(){
+  const panel=$('vocalPalette');
+  const top=make('div','vocalTop'), selected=make('span','','请选择歌词');
+  selected.id='vocalSelection';
+  const extend=btn('连选','',()=>{
+    choosePen(0);
+    extendNext=!extendNext;
+    extend.setAttribute('aria-pressed',String(extendNext));
+    paletteHint();
+  });
+  extend.id='extendSelection';
+  extend.title='先点首字，点「连选」，再点末字';
+  top.append(make('h2','','声乐标记'),selected,extend);
+  const tabs=make('div','vocalTabs');
+  tabs.setAttribute('role','tablist');
+  tabs.setAttribute('aria-label','声乐标记分类');
+  panel.append(top,tabs);
+  const groups={voice:'声区',style:'修饰',breath:'呼吸',power:'力度',special:'特殊'};
+  for(const [key,label] of Object.entries(groups)){
+    const tab=btn(label,'',()=>showVocalGroup(key));
+    const grid=make('div','vocalGrid');
+    tab.id='vocalTab-'+key;tab.dataset.group=key;
+    grid.id='vocalGrid-'+key;
+    tab.setAttribute('role','tab');
+    tab.setAttribute('aria-controls',grid.id);
+    grid.setAttribute('role','tabpanel');
+    grid.setAttribute('aria-labelledby',tab.id);
+    tabs.append(tab);panel.append(grid);
+    paletteTabs.push({tab,grid});
+    for(const d of VOCALS.filter(item=>item.group===key)){
+      const button=btn('','vocalTool',()=>{
+        choosePen(0);
+        toggleVocal(d.id);
+        paletteHint(d);
+      });
+      button.dataset.vocal=d.id;
+      button.style.setProperty('--tone',d.color);
+      button.setAttribute('aria-description',d.aliases+'。'+d.tip);
+      button.onpointerenter=button.onfocus=()=>paletteHint(d);
+      const sign=make('b','vocalSign',d.symbol);
+      if(d.id==='fermata'){
+        // 保留可读及可复制的原符号，用矢量形状兼容缺少乐谱字体的设备。
+        sign.replaceChildren(make('span','fermataText',d.symbol),makeFermata());
+      }
+      button.append(sign,make('span','',d.label));
+      grid.append(button);
+      paletteTools.push({button,id:d.id});
+    }
+  }
+  tabs.onkeydown=e=>{
+    const index=paletteTabs.findIndex(t=>t.tab===e.target), n=paletteTabs.length;
+    const next={ArrowLeft:(index+n-1)%n,ArrowRight:(index+1)%n,Home:0,End:n-1}[e.key];
+    if(next===undefined||e.altKey||e.ctrlKey||e.metaKey)return;
+    e.preventDefault();e.stopPropagation();
+    const {tab}=paletteTabs[next];
+    showVocalGroup(tab.dataset.group);tab.focus();
+  };
+  const hint=make('div','vocalHint'), name=make('b'), tip=make('span');
+  name.id='vocalAlias';tip.id='vocalTip';
+  hint.append(name,tip);panel.append(hint);
+  showVocalGroup('voice');
+  syncPalette();
+}
+setupPalette();
+
+// 符号表与标记面板共用同一词表。示例是本地可编辑的练习短句。
+function fillDictionary(){
+  const root=$('dictionary');
+  for(const {tab} of paletteTabs){
+    const title=make('h3','',tab.textContent);
+    const list=make('div','dictionary');
+    for(const d of VOCALS.filter(item=>item.group===tab.dataset.group)){
+      const box=make('div');
+      const sign=symbolNode(d);
+      if(d.id!=='fermata')sign.textContent=d.symbol;
+      box.append(sign,make('b','',d.label),make('p','',d.aliases),make('p','',d.tip));
+      list.append(box);
+    }
+    root.append(title,list);
+  }
+}
+fillDictionary();
+if(location.protocol==='file:'){
+  $('copyPage').textContent='符号表';
+  $('copyPage').onclick=()=>$('symbols').showModal();
+}
+$('showSymbols').onclick=()=>$('symbols').showModal();
+
+const demoLines=[
+  ['听见风吹过山谷',{0:['lm','mp'],2:['rise'],4:['mix'],6:['vibrato','breath']}],
+  ['云把光洒在肩头',{0:['airy'],2:['hold'],4:['cresc'],6:['head','fall']}],
+  ['我把每一次呼吸',{0:['chest','p'],3:['run'],6:['pause']}],
+  ['写进清晨的节奏',{0:['soft'],2:['cry'],5:['short'],6:['breath']}],
+  ['让回声越过屋顶',{0:['sm','mf'],2:['accent'],4:['rise'],6:['vibrato']}],
+  ['让雨滴落在手心',{0:['mix'],2:['dim'],4:['fall'],6:['fermata','breath']}],
+  ['等远处灯火亮起',{0:['fry'],2:['lm'],4:['run'],6:['cresc']}],
+  ['再唱一遍给你听',{0:['belt','f'],3:['accent'],5:['dim'],6:['vibrato','fermata']}]
+];
+function demoWords(){
+  const p=parse(demoLines.map(row=>row[0]).join('\n'));
+  for(const [i,row] of p.out.entries()){
+    for(const [index,ids] of Object.entries(demoLines[i][1])){
+      const w=row.words[index];
+      for(const id of ids)setVocal(w,VOCAL_BY_ID.get(id),true);
+      w.ok=true;
+    }
+  }
+  return p;
+}
+for(const w of demoWords().out[0].words){
+  const e=make('span','char');
+  e.append(make('b','',w.c));renderMarks(e,w);$('demoLine').append(e);
+}
+$('demo').onclick=()=>{
+  if((resumeDraft||$('paste').value.trim()||$('name0').value.trim()||audioRef)&&
+      !confirm('试用示例会替换本页的输入和本机暂存。请先保存需要的进度。继续吗？'))return;
+  if(audioRef)releaseAudio();
+  pendingRef=resumeDraft=null;
+  install(demoWords(),'山谷的回声 · 练唱示例',4);
+  if(innerWidth<=820)$('vocalPalette').scrollIntoView({block:'start'});
+};
+
+
+</script></body></html>
